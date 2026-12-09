@@ -24,7 +24,7 @@ export function Clients({ clients }: { clients: Client[] }) {
   return (
     <>
       {groups.length > 1 && (
-        <div role="tablist" aria-label="Client regions" className="mx-auto mb-8 flex w-fit gap-1 rounded-full bg-canvas p-1 short:mb-5">
+        <div role="tablist" aria-label="Client regions" className="mx-auto mb-6 flex w-fit gap-1 rounded-full bg-canvas p-1 sm:mb-8 short:mb-5">
           {groups.map((g) => (
             <button
               key={g.key}
@@ -33,7 +33,7 @@ export function Clients({ clients }: { clients: Client[] }) {
               aria-selected={g.key === current.key}
               onClick={() => setTab(g.key)}
               className={cn(
-                "rounded-full px-5 py-2 text-sm transition-all duration-300",
+                "rounded-full px-4 py-1.5 text-[13px] transition-all duration-300 sm:px-5 sm:py-2 sm:text-sm",
                 g.key === current.key ? "bg-brand text-white shadow-sm" : "text-text-muted hover:text-text"
               )}
             >
@@ -53,7 +53,7 @@ function ClientRow({ clients }: { clients: Client[] }) {
   return (
     <Stagger
       step={110}
-      className="no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 md:-mx-12 md:scroll-px-12 md:px-12 lg:mx-0 lg:h-[min(52vh,440px)] lg:snap-none lg:overflow-visible lg:px-0"
+      className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto sm:gap-4 px-5 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:-mx-12 md:scroll-px-12 md:px-12 lg:mx-0 lg:h-[min(52vh,440px)] lg:snap-none lg:overflow-visible lg:px-0"
     >
       {clients.map((c, i) => {
         const open = i === active;
@@ -63,11 +63,11 @@ function ClientRow({ clients }: { clients: Client[] }) {
             onMouseEnter={() => setActive(i)}
             onFocus={() => setActive(i)}
             className={cn(
-              "flex w-[78%] shrink-0 snap-start flex-col transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[46%] lg:w-auto lg:min-w-0 lg:shrink",
+              "flex w-[72%] shrink-0 snap-start flex-col transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[46%] lg:w-auto lg:min-w-0 lg:shrink",
               open ? "lg:flex-[3.2]" : "lg:flex-1"
             )}
           >
-            <div className={cn("relative h-[380px] overflow-hidden rounded-2xl lg:h-auto lg:flex-1", !c.image && tints[i % tints.length])}>
+            <div className={cn("relative h-[300px] overflow-hidden rounded-2xl sm:h-[380px] lg:h-auto lg:flex-1", !c.image && tints[i % tints.length])}>
               {c.image ? (
                 <Image src={c.image} alt={`${c.name} website`} fill sizes="(min-width:1024px) 50vw, 100vw" className={cn("object-cover object-top transition-transform duration-700", !open && "lg:scale-110")} />
               ) : (
@@ -80,7 +80,7 @@ function ClientRow({ clients }: { clients: Client[] }) {
               )}
               <div
                 className={cn(
-                  "absolute inset-x-0 bottom-0 p-6 transition-all duration-500",
+                  "absolute inset-x-0 bottom-0 p-4 transition-all duration-500 sm:p-6",
                   c.image ? "text-white" : "text-text",
                   !open && "lg:translate-y-4 lg:opacity-0"
                 )}
@@ -88,25 +88,25 @@ function ClientRow({ clients }: { clients: Client[] }) {
                 {c.quote ? (
                   <>
                     <Quote size={20} className="mb-2 opacity-70" />
-                    <p className="max-w-lg text-lg leading-snug">&ldquo;{c.quote}&rdquo;</p>
+                    <p className="max-w-lg text-base leading-snug sm:text-lg">&ldquo;{c.quote}&rdquo;</p>
                   </>
                 ) : (
-                  <p className="max-w-lg text-base leading-snug">{c.summary}</p>
+                  <p className="max-w-lg text-sm leading-snug sm:text-base">{c.summary}</p>
                 )}
                 {c.url && (
                   <a
                     href={c.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-medium text-text"
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-medium text-text sm:mt-4 sm:px-4 sm:py-2 sm:text-xs"
                   >
                     Visit website <ArrowUpRight size={13} />
                   </a>
                 )}
               </div>
             </div>
-            <button type="button" onClick={() => setActive(i)} className="mt-3 text-left">
-              <div className="truncate text-[15px] text-text">{c.person || c.name}</div>
+            <button type="button" onClick={() => setActive(i)} className="mt-2.5 text-left sm:mt-3">
+              <div className="truncate text-sm text-text sm:text-[15px]">{c.person || c.name}</div>
               <div className="truncate text-xs text-text-faint">{c.person ? `${c.role}, ${c.name}` : c.country ? `${c.service} · ${c.country}` : c.service}</div>
             </button>
           </div>

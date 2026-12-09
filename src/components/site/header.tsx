@@ -27,7 +27,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5">
       <div
         className={cn(
-          "mx-auto flex h-16 max-w-[1400px] items-center justify-between rounded-2xl border px-4 transition-all duration-500 md:px-7",
+          "mx-auto flex h-14 max-w-[1400px] items-center justify-between rounded-2xl border px-3.5 transition-all duration-500 sm:h-16 sm:px-4 md:px-7",
           solid || open
             ? "border-brand/40 bg-white/95 text-text shadow-[0_8px_30px_-12px_rgba(11,107,242,0.25)]"
             : "border-transparent text-white"
@@ -55,7 +55,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <a
             href="#contact"
-            className={cn("pill hidden !px-5 !py-2.5 sm:inline-flex", solid ? "bg-brand text-white hover:bg-brand-dark" : "bg-white text-text")}
+            className="pill-accent hidden !px-5 !py-2.5 sm:inline-flex"
           >
             Get Started
           </a>
@@ -64,7 +64,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className={cn("grid h-10 w-10 place-items-center rounded-full lg:hidden", solid || open ? "bg-canvas" : "bg-white/15")}
+            className={cn("grid h-9 w-9 place-items-center rounded-full sm:h-10 sm:w-10 lg:hidden", solid || open ? "bg-canvas" : "bg-white/15")}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -74,11 +74,11 @@ export function Header() {
       {open && (
         <nav className="mx-auto mt-2 max-w-[1400px] rounded-2xl border border-brand/40 bg-white p-3 shadow-xl lg:hidden" aria-label="Mobile">
           {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 text-lg text-text hover:bg-canvas">
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-2.5 text-base text-text hover:bg-canvas sm:py-3 sm:text-lg">
               {l.label}
             </a>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)} className="pill-blue mt-2 w-full">Get Started</a>
+          <a href="#contact" onClick={() => setOpen(false)} className="pill-accent mt-2 w-full">Get Started</a>
         </nav>
       )}
     </header>

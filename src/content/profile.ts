@@ -29,12 +29,23 @@ export const hero = {
   proof: "20+ live projects delivered",
   intro:
     "We're working professionals from multinational companies and top marketing agencies, building websites, social media and marketing for growing brands.",
-  // Screenshots shown in the moving wall behind the hero.
+  // Screenshots in the tilted 3D wall beside the hero (three columns of five).
   wall: [
-    "/work/woofandcook.jpg", "/work/sindoor.jpg", "/work/marvac.jpg", "/work/caraterati.jpg",
-    "/work/handscarpets.jpg", "/work/twozero.jpg", "/work/getjimmys.jpg", "/work/bellaluce.jpg",
-    "/work/nimiraa.jpg", "/work/donmiller.jpg", "/work/rajwada.jpg", "/work/musclemind.jpg",
+    "/work/woofandcook.jpg", "/work/sindoor.jpg", "/work/marvac.jpg", "/work/caraterati.jpg", "/work/fouratoms.jpg",
+    "/work/handscarpets.jpg", "/work/twozero.jpg", "/work/getjimmys.jpg", "/work/bellaluce.jpg", "/work/berrieswala.jpg",
+    "/work/nimiraa.jpg", "/work/donmiller.jpg", "/work/rajwada.jpg", "/work/musclemind.jpg", "/work/etherealtouch.jpg",
   ],
+  // Numbers that count up beside the call to action.
+  stats: [
+    { value: 20, suffix: "+", label: "Live projects" },
+    { value: 3, suffix: "", label: "Countries served" },
+  ],
+  // Three promises along the bottom of the hero.
+  features: [
+    { icon: "team", text: "Professionals from MNCs & top agencies" },
+    { icon: "price", text: "Fixed price, no agency markup" },
+    { icon: "support", text: "20 days free support after launch" },
+  ] as { icon: "team" | "price" | "support"; text: string }[],
 };
 
 export const about = {
@@ -288,6 +299,25 @@ export const recentWork = [
   { name: "Four Atoms", tag: "Shopify store", url: "https://fouratoms.in/", image: "/work/fouratoms.jpg" },
   { name: "Caraterati", tag: "Shopify store", url: "https://caraterati.com/", image: "/work/caraterati.jpg" },
   { name: "Spiral Financial Services", tag: "Website", url: "https://spiralfinancialservices.com/", image: "/work/spiral.jpg" },
+];
+
+// Every client site for the gliding work gallery: recent work first, then the
+// rest of the client list. Summaries and countries come from `clients`.
+export const workSites = [
+  ...recentWork.map((w) => {
+    const c = clients.find((c) => c.name === w.name);
+    return { ...w, summary: c?.summary, country: c?.country };
+  }),
+  ...clients
+    .filter((c) => c.url && c.image && !recentWork.some((w) => w.name === c.name))
+    .map((c) => ({
+      name: c.name,
+      url: c.url!,
+      image: c.image!,
+      summary: c.summary,
+      country: c.country,
+      tag: /next\.js/i.test(c.summary) ? "Web app" : /shopify/i.test(c.summary) ? "Shopify store" : /store/i.test(c.summary) ? "Online store" : "Website",
+    })),
 ];
 
 export const faqs = [

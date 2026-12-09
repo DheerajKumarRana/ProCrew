@@ -13,6 +13,10 @@ const config: Config = {
       colors: {
         canvas: { DEFAULT: "#E3EEFC", deep: "#CFE1FA" },
         brand: { DEFAULT: "#0B6BF2", dark: "#0852C2", soft: "#E6F0FE" },
+        // Lead-generating buttons only (one CTA colour per page), with white
+        // semibold text. Kept a little deep so white text stays readable.
+        accent: { DEFAULT: "#F26A0A", dark: "#DC5A00", soft: "#FFF1E6" },
+        navy: "#0A2A66",
         text: { DEFAULT: "#0B1220", muted: "#556070", faint: "#8B95A5" },
         line: "#E4E9F0",
         pastel: {

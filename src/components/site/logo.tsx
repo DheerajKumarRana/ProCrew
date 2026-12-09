@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden className={cn("h-8 w-8", className)}>
+    <svg viewBox="0 0 32 32" aria-hidden className={cn("h-7 w-7 shrink-0 sm:h-8 sm:w-8", className)}>
       <circle cx="16" cy="10.5" r="7.5" fill="currentColor" opacity="0.5" />
       <circle cx="10.5" cy="20" r="7.5" fill="currentColor" opacity="0.7" />
       <circle cx="21.5" cy="20" r="7.5" fill="currentColor" />
@@ -20,9 +20,9 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({ className, markClassName }: { className?: string; markClassName?: string }) {
   const [regular, bold, suffix] = brand.wordmark;
   return (
-    <span className={cn("flex items-center gap-2.5", className)}>
+    <span className={cn("flex items-center gap-2 sm:gap-2.5", className)}>
       <LogoMark className={markClassName} />
-      <span className="whitespace-nowrap text-[1.35rem] font-normal tracking-[-0.02em]">
+      <span className="whitespace-nowrap text-[1.2rem] font-normal tracking-[-0.02em] sm:text-[1.35rem]">
         {regular}
         <span className="font-semibold">{bold}</span>
         {suffix && <span className="font-light opacity-70"> {suffix}</span>}

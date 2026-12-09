@@ -20,7 +20,7 @@ const usualDownsides = ["Extra layer in between", "Markup on the price", "Messag
  */
 export function FlowCompare({ flow }: { flow: { traditional: string[]; ours: string[]; points: string[] } }) {
   return (
-    <div className="mx-auto mt-10 grid w-full max-w-5xl gap-5 md:grid-cols-2 short:mt-6">
+    <div className="mx-auto mt-8 grid w-full max-w-5xl gap-4 md:mt-10 md:gap-5 md:grid-cols-2 short:mt-6">
       <Reveal variant="left">
         <Card tone="muted" title="The usual way" badge="Higher cost" steps={flow.traditional} chips={usualDownsides} />
       </Reveal>
@@ -38,17 +38,17 @@ function Card({ tone, title, badge, steps, chips }: { tone: Tone; title: string;
     <div
       ref={ref}
       className={cn(
-        "fc flex h-full flex-col rounded-3xl p-6 sm:p-8 short:p-6",
+        "fc flex h-full flex-col rounded-2xl p-5 sm:rounded-3xl sm:p-8 short:p-6",
         blue ? "bg-brand text-white" : "border border-line bg-[#F6F8FB] text-text",
         inView && "in"
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className={cn("text-lg", !blue && "text-text-muted")}>{title}</span>
-        <span className={cn("rounded-full px-3 py-1 text-xs", blue ? "bg-white/15" : "bg-white text-text-muted")}>{badge}</span>
+        <span className={cn("text-base sm:text-lg", !blue && "text-text-muted")}>{title}</span>
+        <span className={cn("rounded-full px-2.5 py-1 text-[11px] sm:px-3 sm:text-xs", blue ? "bg-white/15" : "bg-white text-text-muted")}>{badge}</span>
       </div>
 
-      <ol className="mt-7 flex flex-col lg:mt-9 lg:flex-row lg:items-start short:mt-6" aria-label={`${title}: ${steps.join(", then ")}`}>
+      <ol className="mt-5 flex flex-col sm:mt-7 lg:mt-9 lg:flex-row lg:items-start short:mt-6" aria-label={`${title}: ${steps.join(", then ")}`}>
         {steps.map((label, i) => (
           <FlowItem key={label} label={label} i={i} tone={tone} last={i === steps.length - 1} />
         ))}
@@ -56,12 +56,12 @@ function Card({ tone, title, badge, steps, chips }: { tone: Tone; title: string;
 
       <PriceBar tone={tone} />
 
-      <Stagger delay={blue ? 1500 : 1800} step={110} variant="scale" className="mt-auto flex flex-wrap gap-2 pt-7 short:pt-5">
+      <Stagger delay={blue ? 1500 : 1800} step={110} variant="scale" className="mt-auto flex flex-wrap gap-1.5 pt-5 sm:gap-2 sm:pt-7 short:pt-5">
         {chips.map((c) => (
           <span
             key={c}
             className={cn(
-              "flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs",
+              "flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] sm:px-3.5 sm:py-1.5 sm:text-xs",
               blue ? "bg-white text-text" : "bg-white text-text-muted ring-1 ring-inset ring-line"
             )}
           >
@@ -91,7 +91,7 @@ function FlowItem({ label, i, tone, last }: { label: string; i: number; tone: To
       <li className="fc-node group flex items-center gap-3 lg:w-[88px] lg:shrink-0 lg:flex-col lg:gap-2.5 lg:text-center" style={{ "--i": i } as CSSProperties}>
         <span
           className={cn(
-            "relative grid size-11 shrink-0 place-items-center rounded-2xl transition-transform duration-300 group-hover:-translate-y-1 lg:size-16 lg:rounded-[20px] short:size-12 short:rounded-2xl",
+            "relative grid size-10 shrink-0 place-items-center rounded-xl sm:size-11 sm:rounded-2xl transition-transform duration-300 group-hover:-translate-y-1 lg:size-16 lg:rounded-[20px] short:size-12 short:rounded-2xl",
             tile
           )}
         >
@@ -103,7 +103,7 @@ function FlowItem({ label, i, tone, last }: { label: string; i: number; tone: To
             </span>
           )}
         </span>
-        <span className="text-sm leading-snug lg:text-[13px]">
+        <span className="text-[13px] leading-snug sm:text-sm lg:text-[13px]">
           {label}
           {markup && <span className="block text-[11px] font-medium text-pastel-orange">+ markup</span>}
         </span>
@@ -112,7 +112,7 @@ function FlowItem({ label, i, tone, last }: { label: string; i: number; tone: To
         <li
           aria-hidden
           className={cn(
-            "fc-link ml-[21px] h-6 w-0.5 lg:mx-1 lg:mt-[31px] lg:h-0.5 lg:w-auto lg:min-w-4 lg:flex-1 short:mt-[23px]",
+            "fc-link ml-[19px] h-5 w-0.5 sm:ml-[21px] sm:h-6 lg:mx-1 lg:mt-[31px] lg:h-0.5 lg:w-auto lg:min-w-4 lg:flex-1 short:mt-[23px]",
             blue ? "text-white" : "text-text-faint"
           )}
           style={{ "--i": i } as CSSProperties}
@@ -129,12 +129,12 @@ function PriceBar({ tone }: { tone: Tone }) {
   const blue = tone === "blue";
   const sd = (ms: number) => ({ "--sd": `${ms}ms` }) as CSSProperties;
   return (
-    <div className="mt-7 lg:mt-8 short:mt-5">
+    <div className="mt-5 sm:mt-7 lg:mt-8 short:mt-5">
       <div className={cn("flex items-baseline justify-between text-xs", blue ? "text-white/75" : "text-text-muted")}>
         <span>What you pay</span>
         <span className={cn("font-medium", blue ? "text-white" : "text-pastel-orange")}>{blue ? "Lower" : "Higher"}</span>
       </div>
-      <div className="mt-2 flex h-7 gap-[3px]" role="img" aria-label={blue ? "Price: the work only, no markup" : "Price: the work plus an agency markup"}>
+      <div className="mt-2 flex h-6 gap-[3px] sm:h-7" role="img" aria-label={blue ? "Price: the work only, no markup" : "Price: the work plus an agency markup"}>
         <span className={cn("fc-seg w-[62%] rounded-l-lg", blue ? "rounded-r-lg bg-white" : "bg-[#C5D0DE]")} style={sd(blue ? 1200 : 1350)} />
         {blue ? (
           <span className="fc-save grid flex-1 place-items-center rounded-lg border border-dashed border-white/60 text-[11px] text-white/90" style={sd(1650)}>

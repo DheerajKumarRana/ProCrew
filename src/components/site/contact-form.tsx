@@ -104,7 +104,7 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center md:justify-between">
         <p className="text-xs text-text-faint">We reply within 24 hours. Your details are never shared.</p>
-        <button type="submit" className="pill-blue gap-2 disabled:opacity-60" disabled={state.kind === "sending"}>
+        <button type="submit" className="pill-accent gap-2 disabled:opacity-60" disabled={state.kind === "sending"}>
           {state.kind === "sending" ? "Sending…" : "Send enquiry"}
           <ArrowRight size={16} />
         </button>

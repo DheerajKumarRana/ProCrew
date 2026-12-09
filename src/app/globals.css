@@ -31,19 +31,23 @@
     @apply rounded-[28px] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_40px_-12px_rgba(16,24,40,0.10)];
   }
   .pill {
-    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium transition-all duration-300;
+    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-[13px] font-medium transition-all duration-300 sm:px-6 sm:py-3 sm:text-sm;
   }
   .pill-blue { @apply pill bg-brand text-white hover:bg-brand-dark; }
+  .pill-accent { @apply pill bg-accent font-semibold text-white shadow-[0_8px_24px_-10px_rgba(242,106,10,0.7)] hover:bg-accent-dark; }
   .pill-white { @apply pill bg-white text-text hover:bg-white/90; }
   .pill-glass { @apply pill border border-white/30 bg-white/15 text-white backdrop-blur-md hover:bg-white/25; }
   .circle {
-    @apply grid h-11 w-11 shrink-0 place-items-center rounded-full transition-all duration-300;
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-full transition-all duration-300 sm:h-11 sm:w-11;
   }
   .field {
-    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-text placeholder:text-text-faint transition focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10;
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm sm:px-4 sm:py-3 text-text placeholder:text-text-faint transition focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10;
   }
   .field-label { @apply mb-1.5 block text-xs font-medium text-text-muted; }
-  .h-section { @apply text-[2.1rem] font-normal leading-[1.1] tracking-[-0.03em] text-text md:text-[3rem] short:text-[2.4rem]; }
+  /* Section headings and the line of supporting copy beneath them. One scale
+     for the whole page: 24px on phones up to 48px on desktop. */
+  .h-section { @apply text-[1.5rem] font-normal leading-[1.2] tracking-[-0.025em] text-text sm:text-[2rem] sm:leading-[1.15] md:text-[2.7rem] md:leading-[1.1] lg:text-[3rem] short:text-[2.4rem]; }
+  .lead { @apply text-sm leading-relaxed text-text-muted sm:text-[15px] md:text-base; }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 

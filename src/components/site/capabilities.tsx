@@ -14,8 +14,8 @@ export function Capabilities({ items }: { items: Capability[] }) {
   const current = items[active];
 
   return (
-    <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
-      <Stagger as="ul" step={60} variant="left" className="flex flex-col gap-3">
+    <div className="grid items-center gap-4 sm:gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
+      <Stagger as="ul" step={60} variant="left" className="flex flex-col gap-0.5 sm:gap-3">
         {items.map((it, i) => (
           <li key={it.name}>
             <button
@@ -24,7 +24,7 @@ export function Capabilities({ items }: { items: Capability[] }) {
               onFocus={() => setActive(i)}
               onClick={() => setActive(i)}
               className={cn(
-                "rounded-xl px-4 py-2 text-left text-2xl tracking-[-0.02em] transition-all duration-300 sm:py-2.5 sm:text-3xl md:text-[2.4rem] short:py-1.5 short:text-[1.8rem]",
+                "rounded-xl px-3 py-1.5 text-left text-[1.15rem] tracking-[-0.02em] transition-all duration-300 sm:px-4 sm:py-2.5 sm:text-3xl md:text-[2.4rem] short:py-1.5 short:text-[1.8rem]",
                 i === active ? "bg-canvas text-text" : "text-text/25 hover:text-text/60"
               )}
             >
@@ -35,7 +35,7 @@ export function Capabilities({ items }: { items: Capability[] }) {
       </Stagger>
 
       <Reveal variant="scale" delay={150} className="order-first lg:order-none">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-canvas lg:aspect-auto lg:h-[min(54vh,480px)]">
+        <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-canvas sm:aspect-[4/3] lg:aspect-auto lg:h-[min(54vh,480px)]">
           {items.map((it, i) => {
             const on = i === active;
             const fx = cn(
@@ -61,7 +61,7 @@ export function Capabilities({ items }: { items: Capability[] }) {
               </div>
             );
           })}
-          <span key={active} className="rv in absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-1.5 text-xs text-text backdrop-blur" data-rv="up">
+          <span key={active} className="rv in absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] text-text backdrop-blur sm:bottom-4 sm:left-4 sm:px-4 sm:py-1.5 sm:text-xs" data-rv="up">
             {current.client ? `Built for ${current.client}` : "Sample preview"}
           </span>
         </div>

@@ -89,9 +89,12 @@ export function SmoothScroll() {
       // desktop sections fill the screen and land on their stop.
       anchors: { duration: 1 },
       // Desktop wheel/trackpad: take over and step one stop per gesture.
-      virtualScroll: ({ deltaY, event }) => {
+      virtualScroll: ({ deltaX, deltaY, event }) => {
         if (!desktop.matches || event.type !== "wheel" || event.ctrlKey) return true;
-        if ((event.target as Element | null)?.closest?.("[data-lenis-prevent]")) return true;
+        const target = event.target as Element | null;
+        if (target?.closest?.("[data-lenis-prevent]")) return true;
+        // Sideways swipes over a horizontal row (e.g. the work gallery) scroll that row natively.
+        if (Math.abs(deltaX) > Math.abs(deltaY) && target?.closest?.("[data-lenis-prevent-horizontal]")) return true;
         event.preventDefault();
         const now = performance.now();
         const push = Math.abs(deltaY);
@@ -111,6 +114,8 @@ export function SmoothScroll() {
     // Keyboard steps the same way on desktop (but never while typing).
     const onKey = (e: KeyboardEvent) => {
       if (!desktop.matches || e.altKey || e.ctrlKey || e.metaKey) return;
+      // A modal (e.g. the work preview) owns the keyboard while it is open.
+      if (document.querySelector("dialog[open]")) return;
       const el = e.target as HTMLElement | null;
       if (el?.closest("input, textarea, select, [contenteditable=''], [contenteditable='true']")) return;
       const down = e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey);
