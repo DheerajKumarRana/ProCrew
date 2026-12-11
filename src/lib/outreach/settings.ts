@@ -26,7 +26,7 @@ export const DEFAULT_TEMPLATES: Template[] = [
 
 {{personalNote}}
 
-I'm Dheeraj, a Shopify developer. I've shipped 20+ live Shopify stores: custom product pages, headless Next.js storefronts, and catalog automation that uploaded 3,000+ products with zero manual entry.
+I'm Dheeraj, a Shopify developer. I've shipped 25+ live Shopify stores: custom product pages, headless Next.js storefronts, and catalog automation that uploaded 3,000+ products with zero manual entry.
 
 If {{brand}} has anything on the roadmap (a new section, a faster product page, a migration or an integration), I'd love to help. Happy to send 2–3 quick, free suggestions for your store first.
 

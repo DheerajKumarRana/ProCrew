@@ -84,7 +84,7 @@ export function Hero({ cta, ctaExternal }: { cta: string; ctaExternal: boolean }
   );
 
   return (
-    <section ref={root} className="relative overflow-hidden rounded-b-[28px] bg-brand text-white md:rounded-[28px]">
+    <section ref={root} data-hero className="relative overflow-hidden rounded-b-[28px] bg-brand text-white md:rounded-[28px]">
       {/* The 3D wall: full-bleed behind the copy on phones, the right half on desktop. */}
       <div
         aria-hidden

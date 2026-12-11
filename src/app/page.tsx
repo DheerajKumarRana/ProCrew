@@ -1,8 +1,6 @@
 import {
-  ArrowRight,
   ArrowUpRight,
   Mail,
-  MapPin,
   MessageCircle,
   Phone,
   Plus,
@@ -21,27 +19,27 @@ import { Clients } from "@/components/site/clients";
 import { Capabilities } from "@/components/site/capabilities";
 import { ContactForm } from "@/components/site/contact-form";
 import { ServiceMockup } from "@/components/site/mockups";
-import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { FlowCompare } from "@/components/site/flow-compare";
-import { Logo } from "@/components/site/logo";
+import { SiteFooter } from "@/components/site/site-footer";
+import { ContactRow } from "@/components/site/contact-row";
+import { SocialWork } from "@/components/site/social-work";
 import {
   about,
-  brand,
   capabilities,
   clients,
   faqs,
   flow,
-
   profile,
   workSites,
   services,
+  socialWork,
   steps,
 } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
 // Every section on the white surface. On desktop each one fills a full screen
-// with its content centred below the fixed header, and the page snaps from
-// section to section (see SmoothScroll). On phones sections keep natural height.
+// with its content centred below the fixed header; the page scrolls normally.
+// On phones sections keep natural height.
 const section = "relative flex scroll-mt-20 lg:scroll-mt-0 flex-col justify-center px-5 py-10 sm:px-6 md:px-12 md:py-16 lg:min-h-[100svh] lg:pb-10 lg:pt-24";
 
 export default function Home() {
@@ -50,7 +48,6 @@ export default function Home() {
 
   return (
     <div id="top" className="site md:p-5">
-      <SmoothScroll />
       <Header />
 
       <Hero cta={cta} ctaExternal={ctaExternal} />
@@ -99,10 +96,17 @@ export default function Home() {
                 <SplitText text="Everything Your Brand Needs to Grow Online" />
               </h2>
             }
+            aside={
+              <a href="/pricing" className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-brand sm:text-sm">
+                See plans & pricing
+                <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:rotate-45" />
+              </a>
+            }
           >
             {services.map((s) => (
-              <article
+              <a
                 key={s.title}
+                href={`/services#${s.mock}`}
                 data-slide
                 className="group relative flex min-h-[380px] w-[80%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-[#F6F8FB] sm:min-h-[470px] sm:w-[420px] short:min-h-[400px]"
               >
@@ -120,7 +124,7 @@ export default function Home() {
                     ))}
                   </ul>
                 </div>
-              </article>
+              </a>
             ))}
             <a
               href="#contact"
@@ -183,6 +187,21 @@ export default function Home() {
           <div className="mt-6 md:mt-10 short:mt-6">
             <Clients clients={clients} />
           </div>
+        </section>
+
+        {/* ───────────── Social media work ───────────── */}
+        <section id="social" className={section}>
+          <div className="mb-6 flex flex-col gap-2.5 md:mb-10 md:flex-row md:items-end md:justify-between md:gap-5 short:mb-6">
+            <h2 className="h-section max-w-xl">
+              <SplitText text="Brands We Grow on Instagram" />
+            </h2>
+            <Reveal variant="fade" delay={250}>
+              <p className="lead max-w-sm md:text-sm">
+                Content, reels and page management for jewellers, schools, clinics, food brands and more. Tap a brand to see their page.
+              </p>
+            </Reveal>
+          </div>
+          <SocialWork accounts={socialWork} cta="/pricing#social" />
         </section>
 
         {/* ───────────── What we deliver ───────────── */}
@@ -258,108 +277,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ───────────── Footer ───────────── */}
-        <footer className="px-5 pb-7 pt-6 sm:px-6 sm:pb-8 sm:pt-8 md:px-12 md:pt-10">
-          <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr] lg:gap-x-10">
-            <FooterCol
-              links={[
-                { label: "LinkedIn", href: profile.linkedin },
-                { label: "GitHub", href: profile.github },
-                { label: "WhatsApp", href: profile.whatsapp },
-                ...(profile.instagram ? [{ label: "Instagram", href: profile.instagram }] : []),
-                { label: "Get in Touch", href: "#contact" },
-              ]}
-            />
-              <FooterCol
-                delay={120}
-                links={[
-                  { label: "Home", href: "#top" },
-                  { label: "About Us", href: "#about" },
-                  { label: "Our Services", href: "#services" },
-                  { label: "What We Deliver", href: "#capabilities" },
-                ]}
-              />
-              <FooterCol
-                delay={240}
-                className="col-span-2 lg:col-span-1"
-                links={[
-                  { label: "Web Development", href: "#services" },
-                  { label: "Social Media", href: "#services" },
-                  { label: "Marketing", href: "#services" },
-                  { label: "FAQs", href: "#contact" },
-                ]}
-              />
-              <FooterCol
-                delay={360}
-                className="col-span-2 lg:col-span-1"
-                links={[
-                  { label: profile.email, href: `mailto:${profile.email}` },
-                  { label: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
-                  { label: profile.location, href: "#contact" },
-                  { label: "Book a Free Call", href: cta },
-                ]}
-              />
-          </div>
-          <div className="mt-8 flex flex-col gap-6 md:mt-14 md:gap-8 lg:mt-16 lg:flex-row lg:items-end lg:justify-between">
-            <Reveal variant="left" delay={200}>
-              <Logo className="[&>span]:text-[1.6rem] sm:[&>span]:text-[2.6rem] md:[&>span]:text-[3.6rem]" markClassName="h-8 w-8 text-brand sm:h-12 sm:w-12 md:h-16 md:w-16" />
-            </Reveal>
-            <Stagger delay={400} step={110} margin="0px" className="grid grid-cols-2 gap-5 text-[11px] sm:grid-cols-3 sm:gap-8 sm:text-xs">
-              <div>
-                <div className="text-text-faint">{brand.name}</div>
-                <div className="mt-1 text-text">© {new Date().getFullYear()} All rights reserved.</div>
-              </div>
-              <div>
-                <div className="text-text-faint">Founded by</div>
-                <div className="mt-1 text-text">{brand.founder}</div>
-              </div>
-              <div>
-                <div className="text-text-faint">Based in</div>
-                <div className="mt-1 flex items-center gap-1 text-text">
-                  <MapPin size={12} /> {profile.location}
-                </div>
-              </div>
-            </Stagger>
-          </div>
-        </footer>
+        <SiteFooter cta={cta} />
       </main>
     </div>
-  );
-}
-
-/* ─────────────────────────── helpers ─────────────────────────── */
-
-function ContactRow({ href, icon, label, external }: { href: string; icon: React.ReactNode; label: string; external?: boolean }) {
-  return (
-    <a
-      href={href}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group flex items-center gap-3 rounded-xl border border-line px-3.5 py-3 text-[13px] transition hover:border-brand sm:px-4 sm:py-3.5 sm:text-sm short:py-2.5"
-    >
-      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-soft text-brand sm:h-8 sm:w-8">{icon}</span>
-      <span className="min-w-0 truncate">{label}</span>
-      <ArrowRight size={15} className="ml-auto shrink-0 text-text-faint transition group-hover:translate-x-0.5 group-hover:text-brand" />
-    </a>
-  );
-}
-
-function FooterCol({ links, delay = 0, className }: { links: { label: string; href: string }[]; delay?: number; className?: string }) {
-  return (
-    <Stagger as="ul" delay={delay} step={70} className={cn("min-w-0 border-t border-line", className)}>
-      {links.map((l) => {
-        const external = l.href.startsWith("http");
-        return (
-          <li key={l.label} className="border-b border-line">
-            <a
-              href={l.href}
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="block py-2.5 text-[13px] text-text transition [overflow-wrap:anywhere] hover:text-brand sm:py-3 sm:text-sm"
-            >
-              {l.label}
-            </a>
-          </li>
-        );
-      })}
-    </Stagger>
   );
 }

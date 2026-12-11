@@ -11,7 +11,7 @@ const poppins = Poppins({
 });
 
 const description =
-  "A team of professionals from multinational companies and marketing agencies offering web development, social media and marketing at a lower price. 20+ live projects delivered.";
+  "A team of professionals from multinational companies and marketing agencies offering web development, social media and marketing at a lower price. 30+ live projects delivered.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),

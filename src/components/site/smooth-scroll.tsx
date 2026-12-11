@@ -22,12 +22,13 @@ const STEP = { duration: 0.8, easing: (t: number) => 1 - Math.pow(1 - t, 3) };
  * (wheel, trackpad or arrow / Page keys / Space) glides exactly one stop:
  * sections that fit settle in the centre of the screen, taller ones get a
  * stop at each end so nothing is skipped. Phones and tablets keep free,
- * smoothed scrolling. Off for reduced motion.
+ * smoothed scrolling. Off for reduced motion. Pass `snap={false}` for pages
+ * that read top to bottom (e.g. pricing): smoothed, free scrolling everywhere.
  */
-export function SmoothScroll() {
+export function SmoothScroll({ snap = true }: { snap?: boolean }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const desktop = window.matchMedia(DESKTOP);
+    const desktop = window.matchMedia(snap ? DESKTOP : "not all");
 
     let animating = false;
     let animEnd = 0;
@@ -135,6 +136,6 @@ export function SmoothScroll() {
       window.removeEventListener("keydown", onKey);
       lenis.destroy();
     };
-  }, []);
+  }, [snap]);
   return null;
 }

@@ -1,27 +1,39 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 
+// Absolute links ("/#about") so the menu works from every page; on the home
+// page they still glide to the section.
 const links = [
-  { href: "#about", label: "About Us" },
-  { href: "#services", label: "Services" },
-  { href: "#clients", label: "Clients" },
-  { href: "#work", label: "Work" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About Us" },
+  { href: "/services", label: "Services" },
+  { href: "/#work", label: "Work" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Header() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const path = usePathname();
+  const home = path === "/";
+  // "Get Started" goes to the contact form on the current page (every page has one).
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > window.innerHeight * 0.6);
+    // Turn solid before the blue hero ends, so the white menu text never sits
+    // on the white page (heroes are shorter on phones and on the pricing page).
+    const onScroll = () => {
+      const hero = document.querySelector<HTMLElement>("[data-hero]");
+      const limit = Math.min(window.innerHeight * 0.6, hero ? hero.offsetHeight - 80 : Infinity);
+      setSolid(window.scrollY > limit);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [path]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5">
@@ -33,7 +45,7 @@ export function Header() {
             : "border-transparent text-white"
         )}
       >
-        <a href="#top" onClick={() => setOpen(false)} aria-label="Home">
+        <a href={home ? "#top" : "/"} onClick={() => setOpen(false)} aria-label="Home">
           <Logo markClassName={solid || open ? "text-brand" : "text-white"} />
         </a>
 
@@ -42,9 +54,11 @@ export function Header() {
             <a
               key={l.href}
               href={l.href}
+              aria-current={l.href === path ? "page" : undefined}
               className={cn(
                 "rounded-full px-4 py-2 text-sm transition",
-                solid ? "text-text-muted hover:bg-brand-soft hover:text-brand" : "bg-white/15 hover:bg-white/25"
+                solid ? "text-text-muted hover:bg-brand-soft hover:text-brand" : "bg-white/15 hover:bg-white/25",
+                l.href === path && (solid ? "bg-brand-soft text-brand" : "bg-white text-brand hover:bg-white")
               )}
             >
               {l.label}

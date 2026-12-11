@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CircleCheck } from "lucide-react";
 import { profile } from "@/content/profile";
 
@@ -12,10 +12,32 @@ const services = [
 ];
 const budgets = ["Under ₹25,000", "₹25,000 – ₹75,000", "₹75,000 – ₹2,00,000", "₹2,00,000+", "Not sure yet"];
 
+/** Fired (on window) when a visitor picks a plan, to pre-fill this form. */
+export const PLAN_EVENT = "procrew:plan";
+export type PlanDetail = { service: string; message: string };
+
 type State = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
 export function ContactForm() {
   const [state, setState] = useState<State>({ kind: "idle" });
+  const serviceRef = useRef<HTMLSelectElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  // A chosen plan sets the service and starts the message, unless the
+  // visitor has already written their own.
+  useEffect(() => {
+    const onPlan = (e: Event) => {
+      const d = (e as CustomEvent<PlanDetail>).detail;
+      if (serviceRef.current && services.includes(d.service)) serviceRef.current.value = d.service;
+      const m = messageRef.current;
+      if (m && (!m.value.trim() || m.value === m.dataset.prefilled)) {
+        m.value = d.message;
+        m.dataset.prefilled = d.message;
+      }
+    };
+    window.addEventListener(PLAN_EVENT, onPlan);
+    return () => window.removeEventListener(PLAN_EVENT, onPlan);
+  }, [state.kind]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -75,7 +97,7 @@ export function ContactForm() {
       </div>
       <div>
         <label className="field-label" htmlFor="service">What do you need?</label>
-        <select id="service" name="service" className="field" defaultValue={services[0]}>
+        <select ref={serviceRef} id="service" name="service" className="field" defaultValue={services[0]}>
           {services.map((s) => (
             <option key={s}>{s}</option>
           ))}
@@ -92,6 +114,7 @@ export function ContactForm() {
       <div className="md:col-span-2">
         <label className="field-label" htmlFor="message">Project details</label>
         <textarea
+          ref={messageRef}
           id="message"
           name="message"
           required
