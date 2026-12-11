@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
+import { profile } from "@/content/profile";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 
@@ -67,6 +68,21 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* Phone: the full number on wide screens, a call button elsewhere. */}
+          <a
+            href={`tel:${profile.phone.replace(/\s/g, "")}`}
+            aria-label={`Call us on ${profile.phone}`}
+            className={cn(
+              "flex h-9 items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors sm:h-10 xl:px-1",
+              "w-9 sm:w-10 xl:w-auto",
+              solid || open ? "bg-canvas text-text hover:text-brand xl:bg-transparent" : "bg-white/15 text-white hover:bg-white/25 xl:bg-transparent xl:hover:bg-transparent"
+            )}
+          >
+            <span className={cn("grid place-items-center rounded-full xl:h-9 xl:w-9", solid || open ? "xl:bg-brand-soft xl:text-brand" : "xl:bg-white/15")}>
+              <Phone size={16} />
+            </span>
+            <span className="hidden whitespace-nowrap xl:inline">{profile.phone}</span>
+          </a>
           <a
             href="#contact"
             className="pill-accent hidden !px-5 !py-2.5 sm:inline-flex"

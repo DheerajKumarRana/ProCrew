@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Clock, Info, Sparkles } from "lucide-react";
+import { ArrowUpRight, Camera, Check, Clock, Code2, Copy, Info, PenTool, ShoppingBag, Sparkles, X } from "lucide-react";
 import {
   hero,
   pricing,
@@ -9,15 +9,14 @@ import {
   workSites,
   type Plan,
   type PricingGroup,
+  type PricingTrack,
 } from "@/content/profile";
 import { cn } from "@/lib/utils";
 import { PLAN_EVENT, type PlanDetail } from "./contact-form";
 
-type Currency = "inr" | "usd";
 type GroupId = PricingGroup["id"];
 
-const money = (n: number, c: Currency) =>
-  c === "inr" ? `₹${n.toLocaleString("en-IN")}` : `$${n.toLocaleString("en-US")}`;
+const money = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 const initials = (name: string) =>
   name
@@ -32,16 +31,15 @@ const initials = (name: string) =>
  * the add-ons list. Picking a plan pre-fills the contact form below.
  */
 export function Pricing() {
-  const [tab, setTab] = useState<GroupId>("web");
-  const [currency, setCurrency] = useState<Currency>("inr");
+  const [tab, setTab] = useState<GroupId>(pricing[0].id);
+  const [trackId, setTrackId] = useState<string>("");
   const top = useRef<HTMLDivElement>(null);
   const group = pricing.find((g) => g.id === tab)!;
+  // Tabs split by platform (websites) show one track's plans at a time.
+  const track: PricingTrack | undefined = group.tracks?.find((t) => t.id === trackId) ?? group.tracks?.[0];
+  const plans = track?.plans ?? group.plans ?? [];
 
   useEffect(() => {
-    // Visitors outside India see dollars first (they can still switch).
-    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (zone && !/Calcutta|Kolkata/.test(zone)) setCurrency("usd");
-
     // /pricing#social (e.g. from the footer) opens that tab and brings it into view.
     const fromHash = () => {
       const id = window.location.hash.slice(1) as GroupId;
@@ -60,10 +58,10 @@ export function Pricing() {
   };
 
   const pick = (plan: Plan) => {
-    const price = plan.custom ? "custom quote" : `${plan.from ? "from " : ""}${money(plan[currency], currency)}${plan.period ?? ""}`;
+    const price = plan.custom ? "custom quote" : `${plan.from ? "from " : ""}${money(plan.inr)}${plan.period ?? ""}`;
     const detail: PlanDetail = {
       service: group.service,
-      message: `Hi, I'm interested in the ${group.label} "${plan.name}" plan (${price}). `,
+      message: `Hi, I'm interested in the ${track ? track.label : group.label} "${plan.name}" plan (${price}). `,
     };
     window.dispatchEvent(new CustomEvent(PLAN_EVENT, { detail }));
   };
@@ -97,39 +95,53 @@ export function Pricing() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2.5 text-[12px] text-text-muted sm:text-[13px]">
-          <span>Show prices in</span>
-          <div className="relative grid grid-cols-2 rounded-full border border-line bg-white p-0.5" role="radiogroup" aria-label="Currency">
-            <span
-              aria-hidden
-              className="absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-navy transition-transform duration-300"
-              style={{ transform: `translateX(${currency === "inr" ? 0 : 100}%)` }}
-            />
-            {(["inr", "usd"] as const).map((c) => (
-              <button
-                key={c}
-                type="button"
-                role="radio"
-                aria-checked={currency === c}
-                onClick={() => setCurrency(c)}
-                className={cn("relative z-10 w-14 rounded-full py-1 text-xs font-medium transition-colors", currency === c ? "text-white" : "text-text-muted")}
-              >
-                {c === "inr" ? "₹ INR" : "$ USD"}
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* key: the intro fades in again when the tab changes. */}
         <p key={tab} className="lead max-w-xl animate-fade-up text-center">
           {group.intro}
         </p>
+
+        {group.tracks && track && (
+          <div role="radiogroup" aria-label="Platform" className="mt-1 grid w-full max-w-xl grid-cols-2 gap-2 sm:gap-3">
+            {group.tracks.map((t) => {
+              const on = t.id === track.id;
+              const Icon = t.id === "shopify" ? ShoppingBag : Code2;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => setTrackId(t.id)}
+                  className={cn(
+                    "flex items-start gap-2.5 rounded-2xl border-2 p-3 text-left transition-all duration-300 sm:gap-3 sm:p-4",
+                    on ? "border-brand bg-brand-soft/60 shadow-[0_12px_30px_-18px_rgba(11,107,242,0.8)]" : "border-line bg-white hover:border-brand/40"
+                  )}
+                >
+                  <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors sm:h-10 sm:w-10", on ? "bg-brand text-white" : "bg-canvas text-text-muted")}>
+                    <Icon size={17} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className={cn("block text-[13px] font-semibold sm:text-[15px]", on ? "text-navy" : "text-text")}>{t.label}</span>
+                    <span className="mt-0.5 block text-[11px] leading-snug text-text-muted sm:text-xs">{t.hint}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* ── Plans ── */}
-      <div id="plans" role="tabpanel" className="mt-6 grid items-stretch gap-3 sm:mt-8 md:grid-cols-3 md:gap-4 lg:gap-5">
-        {group.plans.map((plan, i) => (
-          <PlanCard key={`${tab}-${plan.name}`} plan={plan} index={i} currency={currency} onPick={() => pick(plan)} />
+      <div
+        id="plans"
+        role="tabpanel"
+        className={cn(
+          "mx-auto mt-6 grid items-stretch gap-3 sm:mt-8 md:gap-4 lg:gap-5",
+          plans.length === 2 ? "max-w-4xl md:grid-cols-2" : "md:grid-cols-3"
+        )}
+      >
+        {plans.map((plan, i) => (
+          <PlanCard key={`${tab}-${track?.id}-${plan.name}`} plan={plan} index={i} onPick={() => pick(plan)} />
         ))}
       </div>
 
@@ -137,6 +149,21 @@ export function Pricing() {
         <Info size={14} className="mt-px shrink-0" />
         {group.note}
       </p>
+
+      {group.tracks && <WhichDesign />}
+
+      {group.explainer && (
+        <div key={`ex-${tab}`} className="mx-auto mt-8 flex max-w-4xl animate-fade-up gap-3 rounded-2xl bg-[#F6F8FB] p-4 sm:mt-10 sm:gap-4 sm:p-6">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-brand shadow-sm sm:h-10 sm:w-10">
+            <Camera size={17} />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-navy sm:text-[15px]">{group.explainer.title}</p>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-text-muted sm:text-[13px]">{group.explainer.body}</p>
+            {group.explainer.note && <p className="mt-1.5 text-[11px] leading-relaxed text-text-faint sm:text-xs">{group.explainer.note}</p>}
+          </div>
+        </div>
+      )}
 
       <Proof tab={tab} />
 
@@ -150,8 +177,8 @@ export function Pricing() {
           {pricingAddons.map((a) => (
             <li key={a.name} className="flex items-center justify-between gap-3 rounded-xl bg-white px-3.5 py-3 sm:px-4 sm:py-3.5">
               <span className="text-[13px] text-text sm:text-sm">{a.name}</span>
-              <span key={currency} className="shrink-0 animate-fade-up text-[13px] font-semibold text-navy sm:text-sm">
-                {money(a[currency], currency)}
+              <span className="shrink-0 text-[13px] font-semibold text-navy sm:text-sm">
+                {money(a.inr)}
                 {a.unit && <span className="font-normal text-text-faint">{a.unit}</span>}
               </span>
             </li>
@@ -162,7 +189,7 @@ export function Pricing() {
   );
 }
 
-function PlanCard({ plan, index, currency, onPick }: { plan: Plan; index: number; currency: Currency; onPick: () => void }) {
+function PlanCard({ plan, index, onPick }: { plan: Plan; index: number; onPick: () => void }) {
   const hot = plan.popular;
   return (
     <article
@@ -184,10 +211,9 @@ function PlanCard({ plan, index, currency, onPick }: { plan: Plan; index: number
         <span className={cn("block text-[11px] sm:text-xs", hot ? "text-white/60" : "text-text-faint")}>
           {plan.custom ? "Priced on your goals" : plan.from ? "Starting from" : "Fixed price"}
         </span>
-        {/* key: the number slides in again when the currency changes. */}
-        <span key={currency} className="mt-0.5 flex animate-fade-up items-baseline gap-1">
+        <span className="mt-0.5 flex items-baseline gap-1">
           <span className="text-[2rem] font-semibold leading-none tracking-[-0.03em] sm:text-[2.6rem]">
-            {plan.custom ? "Custom" : money(plan[currency], currency)}
+            {plan.custom ? "Custom" : money(plan.inr)}
           </span>
           {plan.period && <span className={cn("text-[13px] sm:text-sm", hot ? "text-white/60" : "text-text-faint")}>{plan.period}</span>}
         </span>
@@ -197,16 +223,50 @@ function PlanCard({ plan, index, currency, onPick }: { plan: Plan; index: number
         <Clock size={12} /> {plan.timeline}
       </span>
 
-      <ul className={cn("mt-5 space-y-2.5 border-t pt-5 sm:mt-6 sm:space-y-3 sm:pt-6", hot ? "border-white/15" : "border-line")}>
-        {plan.features.map((f) => (
-          <li key={f} className="flex items-start gap-2.5 text-[13px] leading-snug sm:text-sm">
-            <span className={cn("mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full", hot ? "bg-accent text-white" : "bg-brand-soft text-brand")}>
-              <Check size={11} strokeWidth={3} />
-            </span>
-            <span className={hot ? "text-white/90" : "text-text"}>{f}</span>
-          </li>
+      <div className={cn("mt-5 flex-1 space-y-4 border-t pt-5 sm:mt-6 sm:space-y-5 sm:pt-6", hot ? "border-white/15" : "border-line")}>
+        {plan.features && <Checks items={plan.features} hot={hot} />}
+        {plan.sections?.map((sec) => (
+          <div key={sec.title}>
+            <p className={cn("text-[10px] font-semibold uppercase tracking-[0.12em] sm:text-[11px]", hot ? "text-white/55" : "text-text-faint")}>
+              {sec.title}
+            </p>
+            {sec.chips ? (
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {sec.items.map((item) => (
+                  <li
+                    key={item}
+                    className={cn(
+                      "rounded-full px-2.5 py-1 text-[11px] sm:text-xs",
+                      hot ? "bg-white/10 text-white/90" : "bg-[#F1F5FB] text-text"
+                    )}
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Checks items={sec.items} hot={hot} className="mt-2.5" />
+            )}
+          </div>
         ))}
-      </ul>
+        {plan.missing && (
+          <ul className="space-y-2">
+            {plan.missing.map((m) => (
+              <li key={m} className="flex items-start gap-2.5 text-[13px] leading-snug text-text-faint sm:text-sm">
+                <span className="mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full bg-canvas">
+                  <X size={11} strokeWidth={3} />
+                </span>
+                {m}
+              </li>
+            ))}
+          </ul>
+        )}
+        {plan.footnote && (
+          <p className={cn("border-t pt-3 text-[12px] sm:pt-4 sm:text-[13px]", hot ? "border-white/15 text-white/70" : "border-line text-text-muted")}>
+            {plan.footnote}
+          </p>
+        )}
+      </div>
 
       <a
         href="#contact"
@@ -220,6 +280,58 @@ function PlanCard({ plan, index, currency, onPick }: { plan: Plan; index: number
         <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:rotate-45" />
       </a>
     </article>
+  );
+}
+
+function Checks({ items, hot, className }: { items: string[]; hot?: boolean; className?: string }) {
+  return (
+    <ul className={cn("space-y-2.5 sm:space-y-3", className)}>
+      {items.map((f) => (
+        <li key={f} className="flex items-start gap-2.5 text-[13px] leading-snug sm:text-sm">
+          <span className={cn("mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full", hot ? "bg-accent text-white" : "bg-brand-soft text-brand")}>
+            <Check size={11} strokeWidth={3} />
+          </span>
+          <span className={hot ? "text-white/90" : "text-text"}>{f}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Website tab: explains the two ways we design, so the choice is easy. */
+function WhichDesign() {
+  const ways = [
+    {
+      Icon: Copy,
+      title: "Reference",
+      when: "You already know websites you like",
+      body: "Send us 4–5 websites you like, plus screenshots of the exact sections you want from each (for example, the banner from one and the product page from another). We combine them into your site with your logo, colours and content. Quicker and lower cost.",
+    },
+    {
+      Icon: PenTool,
+      title: "Custom Design",
+      when: "You want a look made only for your brand",
+      body: "We design your key pages in Figma first. You see exactly how the site will look, ask for changes, approve it, and only then we build.",
+    },
+  ];
+  return (
+    <div className="mx-auto mt-8 max-w-4xl animate-fade-up sm:mt-10">
+      <h3 className="text-center text-base font-medium tracking-[-0.01em] sm:text-lg">Reference or Custom Design: which one is for me?</h3>
+      <div className="mt-4 grid gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3">
+        {ways.map(({ Icon, title, when, body }) => (
+          <div key={title} className="flex gap-3 rounded-2xl bg-[#F6F8FB] p-4 sm:gap-4 sm:p-5">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-brand shadow-sm sm:h-10 sm:w-10">
+              <Icon size={17} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-navy sm:text-[15px]">{title}</p>
+              <p className="mt-0.5 text-[12px] font-medium text-brand sm:text-[13px]">{when}</p>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-text-muted sm:text-[13px]">{body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Heart } from "lucide-react";
+import { Heart, Search } from "lucide-react";
 import type { ServiceMock } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
@@ -47,6 +47,25 @@ export function ServiceMockup({ kind }: { kind: ServiceMock }) {
             </div>
           ))}
         </div>
+      </div>
+    );
+  }
+  if (kind === "seo") {
+    return (
+      <div className="absolute inset-x-10 bottom-0 top-8 rounded-t-2xl bg-white p-4 shadow-xl transition-transform duration-500 group-hover:-translate-y-1">
+        <div className="flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-[10px] text-text-muted">
+          <Search size={11} /> best shopify store near me
+        </div>
+        {[0, 1, 2].map((i) => (
+          <div key={i} className={cn("mt-2.5 rounded-lg p-2", i === 0 && "bg-brand-soft")}>
+            <div className="flex items-center gap-1.5">
+              <span className={cn("grid h-4 w-4 place-items-center rounded-full text-[8px] font-semibold", i === 0 ? "bg-brand text-white" : "bg-canvas text-text-faint")}>{i + 1}</span>
+              <div className={cn("h-2 rounded", i === 0 ? "w-28 bg-brand" : "w-24 bg-text/30")} />
+            </div>
+            <div className="mt-1.5 h-1.5 w-full rounded bg-line" />
+            <div className="mt-1 h-1.5 w-2/3 rounded bg-line" />
+          </div>
+        ))}
       </div>
     );
   }

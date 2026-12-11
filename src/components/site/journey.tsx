@@ -1,7 +1,7 @@
 "use client";
-import { useRef, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { Activity, ClipboardList, MessagesSquare, Rocket } from "lucide-react";
-import { steps } from "@/content/profile";
+import { stepSets } from "@/content/profile";
 import { gsap, MOTION, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 import { StepMockup } from "./step-mockups";
@@ -29,6 +29,12 @@ const particles = [
  */
 export function Journey() {
   const root = useRef<HTMLDivElement>(null);
+  // Which service's steps are shown. After the first switch, the card text
+  // fades in again on every change (before that, GSAP runs the entrance).
+  const [k, setK] = useState(0);
+  const [switched, setSwitched] = useState(false);
+  const set = stepSets[k];
+  const fade = (n: number) => (switched ? { className: "animate-fade-up", style: { animationDelay: `${n * 70}ms` } } : {});
 
   useGSAP(
     () => {
@@ -110,7 +116,30 @@ export function Journey() {
   );
 
   return (
-    <div ref={root} className="relative mx-auto mt-7 w-full max-w-[1240px] md:mt-10 short:mt-6">
+    <div ref={root} className="relative mx-auto mt-5 w-full max-w-[1240px] md:mt-7 short:mt-5">
+      <div className="mb-8 flex justify-center md:mb-12 short:mb-7">
+        <div role="tablist" aria-label="Service" className="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full bg-canvas p-1">
+          {stepSets.map((s, i) => (
+            <button
+              key={s.id}
+              type="button"
+              role="tab"
+              aria-selected={i === k}
+              onClick={() => {
+                setK(i);
+                setSwitched(true);
+              }}
+              className={cn(
+                "shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors duration-300 sm:px-5 sm:py-2 sm:text-sm",
+                i === k ? "bg-brand text-white shadow-[0_8px_20px_-8px_rgba(11,107,242,0.7)]" : "text-text-muted hover:text-text"
+              )}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="relative">
       {/* Desktop route line + drifting particles, behind the cards. */}
       <svg aria-hidden viewBox="0 0 1200 220" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 hidden h-[220px] w-full overflow-visible lg:block short:h-[121px]">
         <path className="journey-trace" d={PATH} fill="none" stroke="#0B6BF2" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="1 0" vectorEffect="non-scaling-stroke" />
@@ -123,11 +152,11 @@ export function Journey() {
       ))}
 
       <ol className="relative grid gap-y-10 px-3 pt-7 sm:grid-cols-2 sm:px-0 sm:gap-x-6 lg:grid-cols-4 lg:gap-0 lg:pt-0">
-        {steps.map((s, i) => {
+        {set.steps.map((s, i) => {
           const Icon = icons[i];
           return (
             <li
-              key={s.title}
+              key={i}
               className="journey-item lg:px-3 lg:pt-[var(--off)] short:lg:pt-[calc(var(--off)*0.55)]"
               style={{ "--off": `${offsets[i]}px` } as CSSProperties}
             >
@@ -145,12 +174,13 @@ export function Journey() {
                   <Icon size={20} strokeWidth={1.7} />
                 </span>
                 <div className="journey-body relative rounded-[20px] bg-white px-4 pb-4 pt-8 text-center sm:px-5 sm:pb-5 lg:rounded-[22px] lg:pt-10 shadow-[0_12px_30px_-14px_rgba(16,24,40,0.25)] transition-[translate] duration-500 ease-out group-hover:[translate:0_-6px] short:pb-4 short:pt-9">
-                  <div className="journey-content">
+                  {/* key: new text mounts (and fades in) when the service changes. */}
+                  <div key={set.id} className="journey-content">
                     <span className="inline-block rounded-full bg-canvas px-2.5 py-0.5 text-[10px] font-medium text-brand sm:px-3 sm:py-1 sm:text-[11px]">Step {i + 1}</span>
-                    <h3 className="mt-2 text-[1.15rem] font-normal leading-tight tracking-[-0.02em] sm:mt-3 sm:text-[1.35rem] short:mt-2 short:text-[1.2rem]">{s.title}</h3>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-text-muted sm:mt-2 sm:text-sm">{s.body}</p>
-                    <div className="mt-3.5 text-left sm:mt-4 short:mt-3 short:[&>div]:p-3">
-                      <StepMockup index={i} />
+                    <h3 {...fade(0)} className={cn("mt-2 text-[1.15rem] font-normal leading-tight tracking-[-0.02em] sm:mt-3 sm:text-[1.35rem] short:mt-2 short:text-[1.2rem]", fade(0).className)}>{s.title}</h3>
+                    <p {...fade(1)} className={cn("mt-1.5 text-[13px] leading-relaxed text-text-muted sm:mt-2 sm:text-sm", fade(1).className)}>{s.body}</p>
+                    <div {...fade(2)} className={cn("mt-3.5 text-left sm:mt-4 short:mt-3 short:[&>div]:p-3", fade(2).className)}>
+                      <StepMockup index={i} set={set} />
                     </div>
                   </div>
                 </div>
@@ -159,6 +189,7 @@ export function Journey() {
           );
         })}
       </ol>
+      </div>
     </div>
   );
 }

@@ -52,9 +52,9 @@ export const about = {
   statement:
     "We're a team of working professionals from big multinational companies and marketing agencies, working freelance to give you the same services at a lower price.",
   image: "/about/team.jpg",
-  // Companies the team has worked at, shown on hover over the team photo.
+  // Companies the team has worked at, listed under the team photo.
   // Optional `logo`: path to an SVG/PNG in /public (e.g. "/logos/tcs.svg");
-  // without one, the circle shows the company's initials.
+  // without one, the company name is shown in its colour.
   companies: [
     { name: "GlobalLogic", initials: "GL", color: "#F26B21" },
     { name: "Swiss Beauty", initials: "SB", color: "#111111" },
@@ -72,42 +72,119 @@ export const flow = {
   points: ["Same trust", "Same quality product", "Lower price, no agency markup"],
 };
 
-export type ServiceMock = "web" | "social" | "marketing";
+export type ServiceMock = "web" | "social" | "marketing" | "seo";
+export type ServiceId = "social" | "marketing" | "web" | "seo";
+// Homepage service cards. `photo` (a real photo in /public/services) replaces
+// the drawn mockup when set.
 export const services: {
+  id: ServiceId;
   title: string;
   body: string;
   points: string[];
   mock: ServiceMock;
+  photo?: string;
   tint: string;
 }[] = [
   {
-    title: "Web Development",
-    body: "Shopify stores, custom websites and web apps that load fast and turn visitors into customers.",
-    points: ["Shopify & custom stores", "Next.js websites & web apps", "Speed, SEO & conversion fixes"],
-    mock: "web",
-    tint: "bg-pastel-sky",
-  },
-  {
+    id: "social",
     title: "Social Media",
-    body: "Content, design and page management that keeps your brand consistent and growing every week.",
+    body: "Content, reels and page management that keep your brand consistent and growing every week.",
     points: ["Content calendars & posts", "Reels & creatives", "Profile and page management"],
     mock: "social",
     tint: "bg-pastel-lavender",
   },
   {
-    title: "Marketing",
-    body: "Campaigns that bring the right people to your brand and turn them into paying customers.",
+    id: "marketing",
+    title: "Performance Marketing",
+    body: "Meta and Google ad campaigns that bring the right people to your brand and turn them into customers.",
     points: ["Meta & Google ads", "Email & WhatsApp marketing", "Reporting you can understand"],
     mock: "marketing",
     tint: "bg-pastel-mint",
   },
+  {
+    id: "web",
+    title: "Web Development",
+    body: "Shopify stores, custom websites and web apps that load fast and turn visitors into customers.",
+    points: ["Shopify & custom stores", "Next.js websites & web apps", "Speed & conversion fixes"],
+    mock: "web",
+    tint: "bg-pastel-sky",
+  },
+  {
+    id: "seo",
+    title: "SEO",
+    body: "Rank higher on Google and get found by customers already searching for what you sell.",
+    points: ["Technical & on-page SEO", "Local SEO & Google Business", "Content & monthly reports"],
+    mock: "seo",
+    tint: "bg-pastel-yellow",
+  },
 ];
 
-export const steps = [
-  { title: "Share your goals", body: "Tell us about your brand and what you need. We reply within a day.", tint: "bg-pastel-lime" },
-  { title: "Get a fixed plan", body: "A clear scope, timeline and fixed price, with no hidden costs.", tint: "bg-pastel-lavender" },
-  { title: "Track the progress", body: "See your project move forward with regular previews and updates.", tint: "bg-pastel-mint" },
-  { title: "Launch & support", body: "We go live on time, then support you for 20 days after completion.", tint: "bg-pastel-yellow" },
+// "How we work": four steps per service, picked with a switch on the homepage.
+// `status` and `done` label the small sketches inside steps 3 and 4.
+export type StepSet = {
+  id: ServiceId;
+  label: string;
+  plan: { title: string; chips: string[]; foot: string };
+  status: { title: string; stages: string[] };
+  done: { title: string; note: string };
+  steps: { title: string; body: string; tint: string }[];
+};
+const tints = ["bg-pastel-lime", "bg-pastel-lavender", "bg-pastel-mint", "bg-pastel-yellow"];
+const withTints = (steps: { title: string; body: string }[]) => steps.map((s, i) => ({ ...s, tint: tints[i] }));
+
+export const stepSets: StepSet[] = [
+  {
+    id: "social",
+    label: "Social Media",
+    plan: { title: "Content calendar", chips: ["Wk 1", "Wk 2", "Wk 3", "Wk 4"], foot: "Fixed monthly fee" },
+    status: { title: "This month's content", stages: ["Plan", "Create", "Approve", "Post"] },
+    done: { title: "Monthly report sent", note: "Reach & followers growing" },
+    steps: withTints([
+      { title: "Share your brand", body: "Tell us about your brand, audience and goals. We reply within a day." },
+      { title: "Get a content plan", body: "A monthly calendar of posts and reels, for a fixed monthly fee." },
+      { title: "Approve & we post", body: "You approve the content; we design, publish and manage your pages." },
+      { title: "Grow every month", body: "A monthly report on reach and followers, and a sharper plan for next month." },
+    ]),
+  },
+  {
+    id: "marketing",
+    label: "Marketing",
+    plan: { title: "Campaign plan", chips: ["Audit", "Track", "Ads", "Scale"], foot: "Fixed monthly fee" },
+    status: { title: "Campaign status", stages: ["Setup", "Launch", "Test", "Scale"] },
+    done: { title: "Report ready", note: "Leads & sales tracked" },
+    steps: withTints([
+      { title: "Share your goals", body: "Tell us your product, budget and ideal customers. We reply within a day." },
+      { title: "Get a campaign plan", body: "Audiences, ad creatives and tracking planned, for a fixed monthly fee." },
+      { title: "Launch & test", body: "Ads go live on Meta and Google, and we test what brings sales." },
+      { title: "Scale what works", body: "Clear reports on leads and sales, and more budget behind the winning ads." },
+    ]),
+  },
+  {
+    id: "web",
+    label: "Website",
+    plan: { title: "Project timeline", chips: ["Wk 1", "Wk 2", "Wk 3", "Wk 4"], foot: "Fixed price" },
+    status: { title: "Project status", stages: ["Design", "Build", "Review", "Launch"] },
+    done: { title: "Project live", note: "20 days support active" },
+    steps: withTints([
+      { title: "Share your goals", body: "Tell us about your brand and what you need. We reply within a day." },
+      { title: "Get a fixed plan", body: "A clear scope, timeline and fixed price, with no hidden costs." },
+      { title: "Track the progress", body: "See your project move forward with regular previews and updates." },
+      { title: "Launch & support", body: "We go live on time, then support you for 20 days after completion." },
+    ]),
+  },
+  {
+    id: "seo",
+    label: "SEO",
+    plan: { title: "SEO roadmap", chips: ["Audit", "Keywords", "Fixes", "Content"], foot: "Fixed monthly fee" },
+    status: { title: "Rankings", stages: ["Audit", "Optimise", "Publish", "Rank"] },
+    done: { title: "Monthly report sent", note: "Rankings & traffic tracked" },
+    steps: withTints([
+      { title: "Share your website", body: "Tell us your site, products and areas you serve. We reply within a day." },
+      { title: "Get an SEO roadmap", body: "An audit and keyword plan with clear monthly tasks and a fixed fee." },
+      { title: "We optimise", body: "Technical fixes, page updates, Google Business Profile and new content." },
+      { title: "Climb the rankings", body: "Monthly reports on rankings and traffic, and what we'll do next." },
+    ]),
+  },
 ];
 
 // "Why choose us": hovering a point opens it and swaps the image beside it.
@@ -317,16 +394,6 @@ export const clients: Client[] = [
   },
 ];
 
-// "What we deliver" list. Hovering a service shows client work built with it.
-// Items without an image show a sample visual: add real social media or
-// marketing work here (image + client) when you have it.
-export type Capability = { name: string; image?: string; client?: string; mock?: ServiceMock };
-export const capabilities: Capability[] = [
-  { name: "Web Development", image: "/work/caraterati.jpg", client: "Caraterati" },
-  { name: "Social Media Management", mock: "social" },
-  { name: "Performance Marketing & Ads", mock: "marketing" },
-];
-
 export const recentWork = [
   { name: "The Elite Crest", tag: "Next.js website", url: "https://www.theelitecrest.com/", image: "/work/elitecrest.jpg" },
   { name: "Nutado", tag: "Shopify store", url: "https://www.nutadoworld.com/", image: "/work/nutado.jpg" },
@@ -405,21 +472,28 @@ export const socialWork: SocialAccount[] = [
 ];
 
 // ─────────────────────────── Pricing page ───────────────────────────
-// Every price lives here. `inr` / `usd` are the starting prices shown with
-// the currency switch; set `custom: true` to show "Custom" instead of a number.
+// Every price lives here, in rupees (`inr`); set `custom: true` to show "Custom" instead of a number.
 // `period` is shown after the price (e.g. "/month"); leave empty for one-time.
 export type Plan = {
   name: string;
   blurb: string;
   inr: number;
-  usd: number;
   from?: boolean;
   custom?: boolean;
   period?: string;
   timeline: string;
-  features: string[];
+  // A plain list of what's included, or `sections` to group it (e.g. pages
+  // designed vs pages built). `chips: true` shows a section as small tags.
+  features?: string[];
+  sections?: { title: string; items: string[]; chips?: boolean }[];
+  // Shown crossed out, so it's clear what a cheaper plan leaves out.
+  missing?: string[];
+  // Small print under the list (e.g. "3rd shoot available at ₹2,000 extra").
+  footnote?: string;
   popular?: boolean;
 };
+// A pricing tab can be split by platform (e.g. Shopify / Next.js websites).
+export type PricingTrack = { id: string; label: string; hint: string; plans: Plan[] };
 export type PricingGroup = {
   id: "web" | "social" | "marketing";
   label: string;
@@ -427,63 +501,108 @@ export type PricingGroup = {
   service: string;
   intro: string;
   note: string;
-  plans: Plan[];
+  plans?: Plan[];
+  tracks?: PricingTrack[];
+  // A short "how it works" box under the plans.
+  explainer?: { title: string; body: string; note?: string };
 };
+
+/** Every plan in a pricing tab, across its tracks. */
+export const groupPlans = (g: PricingGroup) => g.plans ?? g.tracks?.flatMap((t) => t.plans) ?? [];
 
 export const pricing: PricingGroup[] = [
   {
     id: "web",
     label: "Web Development",
     service: "Website / Shopify store",
-    intro: "One-time price for a fast, mobile-first website or store, with 20 days of free support after launch.",
-    note: "Domain, hosting, paid themes and paid apps are billed at cost by the provider, with no markup from us.",
-    plans: [
+    intro: "One-time, fixed prices. Pick your platform, then choose whether we design your site from scratch or build it from 4–5 reference websites you choose.",
+    note: "Domain, hosting, the Shopify plan (for stores), paid themes and paid apps are billed by the provider at cost, with no markup from us. Payment is 50% to start and 50% before launch.",
+    tracks: [
       {
-        name: "Starter Website",
-        blurb: "A clean business website that builds trust and brings enquiries.",
-        inr: 14999,
-        usd: 249,
-        timeline: "1–2 weeks",
-        features: [
-          "Up to 5 pages",
-          "Mobile-first, fast-loading design",
-          "Contact form & WhatsApp button",
-          "Basic on-page SEO",
-          "Google Analytics setup",
-          "20 days free support",
+        id: "shopify",
+        label: "Shopify Store",
+        hint: "For brands selling products online",
+        plans: [
+          {
+            name: "Reference Store",
+            blurb: "You share 4–5 stores you like, with screenshots of the sections you want. We build yours from them, with your products and branding.",
+            inr: 40000,
+            timeline: "2–3 weeks",
+            sections: [
+              { title: "Pages we build", chips: true, items: ["Homepage", "Product page", "Collection page", "About Us", "Contact Us", "Privacy Policy"] },
+              { title: "Store setup", items: ["Payment gateway setup", "Delivery & shipping setup", "Up to 100 products listed", "Mobile-first & speed optimised", "20 days free support"] },
+            ],
+            missing: ["Custom Figma design (we follow your references)"],
+          },
+          {
+            name: "Custom Design Store",
+            blurb: "We design every key page in Figma first. You approve the look, then we build it.",
+            inr: 50000,
+            popular: true,
+            timeline: "3–4 weeks",
+            sections: [
+              { title: "Designed in Figma", chips: true, items: ["Homepage", "Product page", "Collection page", "About Us", "Contact page"] },
+              { title: "Pages we build", chips: true, items: ["Homepage", "Product page", "Collection page", "About Us", "Contact Us", "Privacy Policy"] },
+              { title: "Store setup", items: ["Payment gateway setup", "Delivery & shipping setup", "Up to 100 products listed", "Mobile-first & speed optimised", "20 days free support"] },
+            ],
+          },
+          {
+            name: "Custom & Headless",
+            blurb: "For stores that need more than a theme can do.",
+            inr: 0,
+            custom: true,
+            timeline: "Quoted after a call",
+            features: [
+              "Headless Shopify (Next.js front end)",
+              "Fully custom features & integrations",
+              "Large catalogues & migrations",
+              "Fixed quote within 24 hours",
+            ],
+          },
         ],
       },
       {
-        name: "Shopify Store",
-        blurb: "A complete online store, ready to take orders from day one.",
-        inr: 29999,
-        usd: 499,
-        popular: true,
-        timeline: "2–3 weeks",
-        features: [
-          "Premium theme setup & customisation",
-          "Up to 30 products uploaded",
-          "Payments, shipping & taxes configured",
-          "Essential apps (reviews, WhatsApp, upsell)",
-          "Speed & SEO optimisation",
-          "Store training video",
-          "20 days free support",
-        ],
-      },
-      {
-        name: "Custom Website / Web App",
-        blurb: "Custom features, dashboards and integrations built on Next.js.",
-        inr: 59999,
-        usd: 999,
-        from: true,
-        timeline: "4–6 weeks",
-        features: [
-          "Custom design, no templates",
-          "Next.js frontend, CMS or database",
-          "Logins, bookings, calculators & more",
-          "Third-party & payment integrations",
-          "Headless Shopify available",
-          "20 days free support",
+        id: "nextjs",
+        label: "Business Website",
+        hint: "Built on Next.js, for services, brands & portfolios",
+        plans: [
+          {
+            name: "Reference Website",
+            blurb: "You share 4–5 websites you like, with screenshots of the sections you want. We build yours from them, with your content and branding.",
+            inr: 10000,
+            timeline: "1–2 weeks",
+            sections: [
+              { title: "Pages we build", chips: true, items: ["Homepage", "About Us", "Services", "Contact Us", "Privacy Policy"] },
+              { title: "Included", items: ["Contact form & WhatsApp button", "Mobile-first & fast loading", "Basic on-page SEO & Google Analytics", "20 days free support"] },
+            ],
+            missing: ["Custom Figma design (we follow your references)"],
+          },
+          {
+            name: "Custom Design Website",
+            blurb: "We design your pages in Figma first. You approve the look, then we build it.",
+            inr: 15000,
+            popular: true,
+            timeline: "2–3 weeks",
+            sections: [
+              { title: "Designed in Figma", chips: true, items: ["Homepage", "About Us", "Services", "Contact Us"] },
+              { title: "Pages we build", chips: true, items: ["Homepage", "About Us", "Services", "Contact Us", "Privacy Policy"] },
+              { title: "Included", items: ["Contact form & WhatsApp button", "Mobile-first & fast loading", "Basic on-page SEO & Google Analytics", "20 days free support"] },
+            ],
+          },
+          {
+            name: "Custom Website",
+            blurb: "School websites, web apps and anything that needs custom features.",
+            inr: 0,
+            custom: true,
+            timeline: "Quoted after a call",
+            features: [
+              "School & institute websites",
+              "Logins, bookings, dashboards & forms",
+              "CMS so you can edit content yourself",
+              "Payment & third-party integrations",
+              "Fixed quote within 24 hours",
+            ],
+          },
         ],
       },
     ],
@@ -492,112 +611,102 @@ export const pricing: PricingGroup[] = [
     id: "social",
     label: "Social Media",
     service: "Social media management",
-    intro: "Monthly plans for content that keeps your brand consistent and growing. Cancel any month.",
-    note: "Plans are monthly with no lock-in. Product shoots and influencer fees are quoted separately.",
+    intro: "Introductory monthly rates for content, shoots and daily page management that keep your brand growing. No lock-in.",
+    note: "Plans are monthly with no lock-in. Models, makeup artists and location rentals are arranged and charged separately if needed.",
     plans: [
       {
-        name: "Starter",
-        blurb: "Stay active and consistent on one platform.",
-        inr: 9999,
-        usd: 179,
-        period: "/month",
-        timeline: "Live in 7 days",
-        features: [
-          "12 posts a month (incl. 4 reels)",
-          "1 platform (Instagram or Facebook)",
-          "Monthly content calendar",
-          "Captions & hashtag research",
-          "Profile & highlight setup",
-        ],
-      },
-      {
-        name: "Growth",
-        blurb: "Content and page management that grows your audience.",
-        inr: 17999,
-        usd: 299,
+        name: "Growth Management",
+        blurb: "Regular reels, posts and stories, with your page managed every day.",
+        inr: 16000,
         period: "/month",
         popular: true,
-        timeline: "Live in 7 days",
+        timeline: "Starts in 7 days",
         features: [
-          "20 posts a month (incl. 8 reels)",
-          "Instagram + Facebook",
-          "Weekly stories",
+          "16 reels & posts a month (10 reels, 6 posts)",
+          "Creative design for posts, carousels & stories",
+          "1 iPhone shoot a month",
+          "Caption writing & hashtag strategy",
+          "Daily story posting (2–3 stories a day)",
           "Comment & DM management",
           "Monthly performance report",
-          "Competitor & trend research",
         ],
+        footnote: "Full daily account management included.",
       },
       {
-        name: "Premium",
-        blurb: "A full social team for brands that post every day.",
-        inr: 29999,
-        usd: 499,
+        name: "Premium Brand Presence",
+        blurb: "More content, two shoots a month and deeper analytics for brands that want to lead.",
+        inr: 22000,
         period: "/month",
-        timeline: "Live in 7 days",
+        timeline: "Starts in 7 days",
         features: [
-          "30 posts a month (incl. 12 reels)",
-          "Up to 3 platforms",
-          "Daily stories",
-          "Shoot planning & reel scripts",
-          "Community management",
-          "Monthly strategy call",
+          "22 reels & posts a month (13 reels, 9 posts)",
+          "Creative design for posts, carousels & stories",
+          "2 iPhone shoots a month (2 hours each)",
+          "Caption writing & hashtag strategy",
+          "Daily story posting & page management",
+          "Competitor analysis",
+          "Detailed monthly analytics",
         ],
+        footnote: "Need a 3rd shoot? Available at ₹2,000 extra.",
       },
     ],
+    explainer: {
+      title: "About iPhone shoots",
+      body: "On-location iPhone shoots are included in both plans. Each shoot is 2–3 hours at your location, and covers creative direction, filming and basic editing, with content planned to cover the month's posts and reels.",
+      note: "Models, makeup artists, location rentals and other outside resources are arranged and charged separately if required.",
+    },
   },
   {
     id: "marketing",
     label: "Marketing",
     service: "Marketing & ads",
-    intro: "Monthly management fee for ads that bring paying customers, with reports you can understand.",
-    note: "Ad spend is paid directly to Meta or Google from your own account. Our fee covers strategy, setup and management.",
+    intro: "Meta ads management for Facebook and Instagram that reaches the right people and brings enquiries and sales.",
+    note: "Your ad budget is paid directly to Meta from your own account. Ad creative production beyond your social media plan may be charged separately.",
     plans: [
       {
-        name: "Starter Ads",
-        blurb: "Get your first profitable campaigns running on Meta.",
-        inr: 9999,
-        usd: 179,
+        name: "Meta Ads Starter",
+        blurb: "For brands starting with ads or spending up to ₹30,000 a month.",
+        inr: 5000,
         period: "/month",
         timeline: "Live in 5 days",
         features: [
-          "Meta ads (Facebook & Instagram)",
-          "Ad spend up to ₹50,000 a month",
-          "Pixel & conversion tracking setup",
-          "2 campaigns, 4 ad creatives",
-          "Monthly report",
+          "Ad spend up to ₹30,000 a month",
+          "Campaign setup & strategy",
+          "Audience research",
+          "Ad copy & basic creative direction",
+          "Monitoring & optimisation",
+          "Monthly performance report",
         ],
       },
       {
-        name: "Growth Ads",
-        blurb: "Meta and Google working together to scale your sales.",
-        inr: 19999,
-        usd: 349,
+        name: "Meta Ads Growth",
+        blurb: "For brands scaling up with a monthly ad spend of ₹30,001 to ₹75,000.",
+        inr: 8000,
         period: "/month",
         popular: true,
-        timeline: "Live in 7 days",
+        timeline: "Live in 5 days",
         features: [
-          "Meta + Google ads",
-          "Ad spend up to ₹2,00,000 a month",
-          "Retargeting & lookalike audiences",
-          "8 ad creatives, A/B tested",
-          "Email or WhatsApp follow-ups",
-          "Fortnightly reports",
+          "Ad spend from ₹30,001 to ₹75,000 a month",
+          "Campaign setup & strategy",
+          "Audience research",
+          "Ad copy & basic creative direction",
+          "Monitoring & optimisation",
+          "Monthly performance report",
         ],
       },
       {
         name: "Scale",
-        blurb: "Full-funnel performance marketing for larger budgets.",
+        blurb: "For ad spends above ₹75,000 or more than one ad platform.",
         inr: 0,
-        usd: 0,
         custom: true,
         period: "",
-        timeline: "Custom plan",
+        timeline: "Quoted after a call",
         features: [
-          "All channels incl. YouTube",
-          "Any ad spend",
-          "Full-funnel strategy",
-          "Landing page optimisation",
+          "Ad spend above ₹75,000 a month",
+          "Meta + Google ads",
+          "Retargeting & full-funnel strategy",
           "Weekly reports & calls",
+          "Fixed quote within 24 hours",
         ],
       },
     ],
@@ -612,23 +721,31 @@ export const pricingIncludes = [
   { title: "You own everything", body: "Your website, accounts, ad accounts and content stay yours." },
 ];
 
-export const pricingAddons: { name: string; inr: number; usd: number; unit?: string }[] = [
-  { name: "Logo & brand kit", inr: 4999, usd: 99 },
-  { name: "Extra website page", inr: 1499, usd: 29, unit: "/page" },
-  { name: "Product upload", inr: 99, usd: 2, unit: "/product" },
-  { name: "Monthly website care & updates", inr: 2999, usd: 59, unit: "/month" },
-  { name: "SEO (monthly)", inr: 7999, usd: 149, unit: "/month" },
-  { name: "Extra reel", inr: 999, usd: 19, unit: "/reel" },
+export const pricingAddons: { name: string; inr: number; unit?: string }[] = [
+  { name: "Logo & brand kit", inr: 4999 },
+  { name: "Extra website page", inr: 1499, unit: "/page" },
+  { name: "Products beyond 100", inr: 99, unit: "/product" },
+  { name: "Monthly website care & updates", inr: 2999, unit: "/month" },
+  { name: "SEO (monthly)", inr: 7999, unit: "/month" },
+  { name: "Extra reel", inr: 999, unit: "/reel" },
 ];
 
 export const pricingFaqs = [
   {
     q: "Are these prices final?",
-    a: "They are starting prices for the scope listed. After a short call we send a fixed quote for your exact needs, and that quote never changes.",
+    a: "Yes. Website prices are fixed for everything listed in the plan. If you need more, such as extra pages or more than 100 products, the add-ons above are priced too, and we confirm the total in writing before we start.",
+  },
+  {
+    q: "What's the difference between Reference and Custom Design?",
+    a: "With Reference, you send us 4–5 websites you like plus screenshots of the exact sections you want (say, the banner from one site and the product page from another), and we build yours by combining them in your branding. With Custom Design, we first design your key pages in Figma just for your brand, you approve them, and then we build. Custom Design suits brands that want a look no one else has.",
+  },
+  {
+    q: "What is not included in the price?",
+    a: "Things you pay the provider for directly: your domain, hosting, Shopify plan, and any paid theme or app. We set them up for you at no extra charge, and they stay in your name.",
   },
   {
     q: "How do payments work?",
-    a: "Projects are paid 50% to start and 50% before launch. Monthly plans are paid at the start of each month.",
+    a: "Websites are paid 50% to start and 50% before launch. Monthly plans are paid at the start of each month.",
   },
   {
     q: "Can I combine services?",
@@ -644,11 +761,11 @@ export const pricingFaqs = [
 // One entry per tab on /services (the id matches the pricing tab, so prices
 // and links line up). `icon` names map to icons in services-explorer.tsx.
 export type ServiceIcon =
-  | "bag" | "layout" | "code" | "layers" | "gauge" | "wrench"
+  | "bag" | "layout" | "code" | "layers" | "gauge" | "wrench" | "pin" | "file" | "link"
   | "calendar" | "images" | "reel" | "profile" | "chat" | "chart"
   | "megaphone" | "search" | "repeat" | "mail" | "target" | "click";
 export type ServiceDetail = {
-  id: "web" | "social" | "marketing";
+  id: ServiceId;
   title: string;
   short: string;
   tagline: string;
@@ -663,36 +780,6 @@ export type ServiceDetail = {
 };
 
 export const serviceDetails: ServiceDetail[] = [
-  {
-    id: "web",
-    title: "Web Development",
-    short: "Websites, Shopify stores & web apps",
-    tagline: "Websites and stores that load fast and sell.",
-    body: "From a five-page business site to a custom Shopify or Next.js build, we design and develop websites that look premium, work on every phone and turn visitors into enquiries and orders.",
-    mock: "web",
-    tint: "bg-pastel-sky",
-    stats: [
-      { value: "30+", label: "Live sites" },
-      { value: "3", label: "Countries" },
-      { value: "2–5 wks", label: "Typical build" },
-    ],
-    offerings: [
-      { icon: "bag", title: "Shopify Stores", body: "Theme setup and customisation, apps, payments and shipping, ready to take orders." },
-      { icon: "layout", title: "Business Websites", body: "Clean, mobile-first websites that build trust and bring in enquiries." },
-      { icon: "code", title: "Custom Web Apps", body: "Next.js apps with logins, dashboards, bookings, calculators and databases." },
-      { icon: "layers", title: "Headless Commerce", body: "Your Shopify backend with a custom, lightning-fast storefront on top." },
-      { icon: "gauge", title: "Speed & SEO", body: "Core Web Vitals, technical SEO and conversion fixes for existing sites." },
-      { icon: "wrench", title: "Care & Maintenance", body: "Monthly updates, fixes, new sections and backups, so your site stays fresh." },
-    ],
-    process: [
-      { title: "Plan", body: "Goals, pages and features agreed in a fixed scope." },
-      { title: "Design", body: "A preview of your homepage before we build." },
-      { title: "Build", body: "Development with regular previews you can click through." },
-      { title: "Launch", body: "Go live, then 20 days of free support." },
-    ],
-    tools: ["Shopify", "Next.js", "React", "Tailwind CSS", "Supabase", "Vercel", "Figma"],
-    bestFor: ["D2C & fashion brands", "Jewellers", "Clinics & services", "Startups", "Wholesale & B2B"],
-  },
   {
     id: "social",
     title: "Social Media",
@@ -752,5 +839,65 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     tools: ["Meta Ads Manager", "Google Ads", "GA4", "Tag Manager", "Shopify Email", "WhatsApp Business"],
     bestFor: ["Online stores", "Lead generation", "Local services", "Launches & sales", "Education"],
+  },
+  {
+    id: "web",
+    title: "Web Development",
+    short: "Websites, Shopify stores & web apps",
+    tagline: "Websites and stores that load fast and sell.",
+    body: "From a five-page business site to a custom Shopify or Next.js build, we design and develop websites that look premium, work on every phone and turn visitors into enquiries and orders.",
+    mock: "web",
+    tint: "bg-pastel-sky",
+    stats: [
+      { value: "30+", label: "Live sites" },
+      { value: "3", label: "Countries" },
+      { value: "2–5 wks", label: "Typical build" },
+    ],
+    offerings: [
+      { icon: "bag", title: "Shopify Stores", body: "Theme setup and customisation, apps, payments and shipping, ready to take orders." },
+      { icon: "layout", title: "Business Websites", body: "Clean, mobile-first websites that build trust and bring in enquiries." },
+      { icon: "code", title: "Custom Web Apps", body: "Next.js apps with logins, dashboards, bookings, calculators and databases." },
+      { icon: "layers", title: "Headless Commerce", body: "Your Shopify backend with a custom, lightning-fast storefront on top." },
+      { icon: "gauge", title: "Speed & SEO", body: "Core Web Vitals, technical SEO and conversion fixes for existing sites." },
+      { icon: "wrench", title: "Care & Maintenance", body: "Monthly updates, fixes, new sections and backups, so your site stays fresh." },
+    ],
+    process: [
+      { title: "Plan", body: "Goals, pages and features agreed in a fixed scope." },
+      { title: "Design", body: "A preview of your homepage before we build." },
+      { title: "Build", body: "Development with regular previews you can click through." },
+      { title: "Launch", body: "Go live, then 20 days of free support." },
+    ],
+    tools: ["Shopify", "Next.js", "React", "Tailwind CSS", "Supabase", "Vercel", "Figma"],
+    bestFor: ["D2C & fashion brands", "Jewellers", "Clinics & services", "Startups", "Wholesale & B2B"],
+  },
+  {
+    id: "seo",
+    title: "SEO",
+    short: "Google rankings, local SEO & content",
+    tagline: "Get found on Google by people ready to buy.",
+    body: "We fix what holds your site back, target the searches your customers actually make, and build content and local listings that keep you climbing, with a clear monthly report on rankings and traffic.",
+    mock: "seo",
+    tint: "bg-pastel-yellow",
+    stats: [
+      { value: "Monthly", label: "Ranking reports" },
+      { value: "Local + India", label: "Search reach" },
+      { value: "No lock-in", label: "Month to month" },
+    ],
+    offerings: [
+      { icon: "gauge", title: "Technical SEO", body: "Speed, indexing, sitemaps and schema fixed so Google can read your site." },
+      { icon: "search", title: "Keyword Research", body: "The exact searches your customers make, mapped to the right pages." },
+      { icon: "layout", title: "On-page SEO", body: "Titles, descriptions, headings and product pages written to rank." },
+      { icon: "pin", title: "Local SEO", body: "Google Business Profile, reviews and local listings for nearby customers." },
+      { icon: "file", title: "Content & Blogs", body: "Helpful articles and collection pages that bring steady organic traffic." },
+      { icon: "link", title: "Links & Mentions", body: "Quality backlinks and brand mentions that build trust with Google." },
+    ],
+    process: [
+      { title: "Audit", body: "What's holding your site back today." },
+      { title: "Plan", body: "Keywords and pages to target first." },
+      { title: "Optimise", body: "Fixes, page updates and new content." },
+      { title: "Report", body: "Rankings and traffic, every month." },
+    ],
+    tools: ["Google Search Console", "Google Analytics 4", "Google Business Profile", "PageSpeed Insights", "Schema markup"],
+    bestFor: ["Online stores", "Local businesses", "Clinics", "Schools", "Service brands"],
   },
 ];

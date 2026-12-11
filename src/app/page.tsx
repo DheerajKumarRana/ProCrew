@@ -5,7 +5,9 @@ import {
   Phone,
   Plus,
 } from "lucide-react";
+import Image from "next/image";
 import { Header } from "@/components/site/header";
+import { WhatsappButton } from "@/components/site/whatsapp-button";
 import { Hero } from "@/components/site/hero";
 import { WorkGallery } from "@/components/site/work-gallery";
 import { Journey } from "@/components/site/journey";
@@ -15,8 +17,6 @@ import { ArrowLink } from "@/components/site/arrow-link";
 import { Carousel } from "@/components/site/carousel";
 import { AboutVisual } from "@/components/site/about-visual";
 import { WhyUs } from "@/components/site/why-us";
-import { Clients } from "@/components/site/clients";
-import { Capabilities } from "@/components/site/capabilities";
 import { ContactForm } from "@/components/site/contact-form";
 import { ServiceMockup } from "@/components/site/mockups";
 import { FlowCompare } from "@/components/site/flow-compare";
@@ -25,15 +25,12 @@ import { ContactRow } from "@/components/site/contact-row";
 import { SocialWork } from "@/components/site/social-work";
 import {
   about,
-  capabilities,
-  clients,
   faqs,
   flow,
   profile,
   workSites,
   services,
   socialWork,
-  steps,
 } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
@@ -49,6 +46,7 @@ export default function Home() {
   return (
     <div id="top" className="site md:p-5">
       <Header />
+      <WhatsappButton />
 
       <Hero cta={cta} ctaExternal={ctaExternal} />
 
@@ -106,12 +104,22 @@ export default function Home() {
             {services.map((s) => (
               <a
                 key={s.title}
-                href={`/services#${s.mock}`}
+                href={`/services#${s.id}`}
                 data-slide
                 className="group relative flex min-h-[380px] w-[80%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-[#F6F8FB] sm:min-h-[470px] sm:w-[420px] short:min-h-[400px]"
               >
                 <div className={cn("relative h-[170px] shrink-0 overflow-hidden sm:h-[240px] short:h-[190px]", s.tint)}>
-                  <ServiceMockup kind={s.mock} />
+                  {s.photo ? (
+                    <Image
+                      src={s.photo}
+                      alt={s.title}
+                      fill
+                      sizes="(min-width:640px) 420px, 80vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <ServiceMockup kind={s.mock} />
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col p-5 sm:p-7 short:p-6">
                   <h3 className="text-xl font-normal tracking-[-0.02em] sm:text-2xl">{s.title}</h3>
@@ -146,10 +154,10 @@ export default function Home() {
         <section id="steps" className={section}>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="h-section">
-              <SplitText text="Your Project in 4 Easy Steps" />
+              <SplitText text="How We Work, in 4 Simple Steps" />
             </h2>
             <Reveal delay={250}>
-              <p className="lead mt-4 md:mt-5">A clear, simple process from the first message to launch day, and beyond.</p>
+              <p className="lead mt-4 md:mt-5">Pick a service to see how we take it from your first message to real results.</p>
             </Reveal>
           </div>
           <Journey />
@@ -171,24 +179,6 @@ export default function Home() {
           <WhyUs />
         </section>
 
-        {/* ───────────── Clients ───────────── */}
-        <section id="clients" className={section}>
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="h-section">
-              <SplitText text="Brands We've Built For" />
-            </h2>
-            <Reveal delay={250}>
-              <p className="lead mt-4 md:mt-5">
-                <span className="lg:hidden">Swipe</span>
-                <span className="hidden lg:inline">Hover a brand</span> to see what we built. A few of the businesses that trusted us with their website.
-              </p>
-            </Reveal>
-          </div>
-          <div className="mt-6 md:mt-10 short:mt-6">
-            <Clients clients={clients} />
-          </div>
-        </section>
-
         {/* ───────────── Social media work ───────────── */}
         <section id="social" className={section}>
           <div className="mb-6 flex flex-col gap-2.5 md:mb-10 md:flex-row md:items-end md:justify-between md:gap-5 short:mb-6">
@@ -202,22 +192,6 @@ export default function Home() {
             </Reveal>
           </div>
           <SocialWork accounts={socialWork} cta="/pricing#social" />
-        </section>
-
-        {/* ───────────── What we deliver ───────────── */}
-        <section id="capabilities" className={section}>
-          <div className="mx-auto mb-6 max-w-2xl text-center md:mb-10 short:mb-6">
-            <h2 className="h-section">
-              <SplitText text="Delivering Digital Solutions That Grow Your Brand" />
-            </h2>
-            <Reveal delay={250}>
-              <p className="lead mt-4 md:mt-5">
-                <span className="lg:hidden">Tap</span>
-                <span className="hidden lg:inline">Hover</span> a service to see client work built with it.
-              </p>
-            </Reveal>
-          </div>
-          <Capabilities items={capabilities} />
         </section>
 
         {/* ───────────── Recent work ───────────── */}

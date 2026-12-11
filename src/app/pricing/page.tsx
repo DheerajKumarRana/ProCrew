@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BadgeCheck, Check, KeyRound, LifeBuoy, Mail, MessageCircle, Phone, Plus, Users } from "lucide-react";
 import { Header } from "@/components/site/header";
+import { WhatsappButton } from "@/components/site/whatsapp-button";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { Pricing } from "@/components/site/pricing";
 import { ContactForm } from "@/components/site/contact-form";
@@ -30,6 +31,7 @@ export default function PricingPage() {
     <div id="top" className="site md:p-5">
       <SmoothScroll snap={false} />
       <Header />
+      <WhatsappButton />
 
       {/* ───────────── Hero ───────────── */}
       <section data-hero className="relative overflow-hidden rounded-b-[28px] bg-brand px-5 pb-12 pt-28 text-white sm:px-6 sm:pb-16 sm:pt-32 md:rounded-[28px] md:px-12 lg:pb-20 lg:pt-40">

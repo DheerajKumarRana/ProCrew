@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowDown, Mail, MessageCircle, Phone, Plus } from "lucide-react";
 import { Header } from "@/components/site/header";
+import { WhatsappButton } from "@/components/site/whatsapp-button";
 import { ServicesExplorer } from "@/components/site/services-explorer";
 import { ContactForm } from "@/components/site/contact-form";
 import { ContactRow } from "@/components/site/contact-row";
@@ -25,6 +26,7 @@ export default function ServicesPage() {
   return (
     <div id="top" className="site md:p-5">
       <Header />
+      <WhatsappButton />
 
       {/* ───────────── Hero ───────────── */}
       <section data-hero className="relative overflow-hidden rounded-b-[28px] bg-brand px-5 pb-8 pt-28 text-white sm:px-6 sm:pb-10 sm:pt-32 md:rounded-[28px] md:px-12 lg:pb-12 lg:pt-40">
@@ -37,7 +39,7 @@ export default function ServicesPage() {
             </span>
           </Reveal>
           <h1 className="mt-4 text-[clamp(1.7rem,7.4vw,2.6rem)] font-normal leading-[1.12] tracking-[-0.035em] sm:mt-5 sm:text-5xl lg:text-[3.8rem]">
-            <SplitText text="One Crew for Your Website, Social Media & Marketing" step={50} />
+            <SplitText text="One Crew for Your Social Media, Ads, Website & SEO" step={50} />
           </h1>
           <Reveal delay={350}>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:mt-5 sm:text-base">
@@ -50,7 +52,7 @@ export default function ServicesPage() {
         </div>
 
         {/* Shortcuts into each service tab. */}
-        <Stagger delay={650} step={100} className="relative mx-auto mt-8 grid max-w-5xl gap-2 sm:mt-12 sm:grid-cols-3 sm:gap-3">
+        <Stagger delay={650} step={100} className="relative mx-auto mt-8 grid max-w-6xl gap-2 sm:mt-12 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
           {serviceDetails.map((s, i) => (
             <a
               key={s.id}

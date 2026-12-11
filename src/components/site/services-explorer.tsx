@@ -10,6 +10,9 @@ import {
   Gauge,
   Images,
   Layers,
+  Link2,
+  MapPin,
+  FileText,
   LayoutTemplate,
   Mail,
   Megaphone,
@@ -23,7 +26,7 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { pricing, serviceDetails, socialWork, workSites, profile, type ServiceDetail, type ServiceIcon } from "@/content/profile";
+import { groupPlans, pricing, pricingAddons, serviceDetails, socialWork, workSites, profile, type ServiceDetail, type ServiceIcon } from "@/content/profile";
 import { cn } from "@/lib/utils";
 import { ServiceMockup } from "./mockups";
 import { InstagramIcon, WhatsappIcon } from "./brand-icons";
@@ -33,6 +36,7 @@ const icons: Record<ServiceIcon, LucideIcon> = {
   bag: ShoppingBag, layout: LayoutTemplate, code: Code, layers: Layers, gauge: Gauge, wrench: Wrench,
   calendar: CalendarDays, images: Images, reel: Clapperboard, profile: UserRound, chat: MessagesSquare, chart: ChartColumn,
   megaphone: Megaphone, search: Search, repeat: Repeat, mail: Mail, target: Target, click: MousePointerClick,
+  pin: MapPin, file: FileText, link: Link2,
 };
 
 type Id = ServiceDetail["id"];
@@ -41,12 +45,17 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
 // animations replay every time a tab opens.
 const enter = (i: number): CSSProperties => ({ animationDelay: `${i * 70}ms` });
 
-/** Lowest fixed price for a service, from the pricing data. */
+/** Lowest fixed price for a service, from the pricing plans (or, for services
+ *  sold as an add-on such as SEO, from the add-on list). */
 function startingPrice(id: Id) {
-  const plans = pricing.find((g) => g.id === id)?.plans.filter((p) => !p.custom) ?? [];
-  if (!plans.length) return null;
+  const group = pricing.find((g) => g.id === id);
+  const plans = group ? groupPlans(group).filter((p) => !p.custom) : [];
+  if (!plans.length) {
+    const addon = pricingAddons.find((a) => a.name.toLowerCase().startsWith(id));
+    return addon ? { inr: `₹${addon.inr.toLocaleString("en-IN")}`, period: addon.unit ?? "" } : null;
+  }
   const p = plans.reduce((a, b) => (b.inr < a.inr ? b : a));
-  return { inr: `₹${p.inr.toLocaleString("en-IN")}`, usd: `$${p.usd}`, period: p.period ?? "" };
+  return { inr: `₹${p.inr.toLocaleString("en-IN")}`, period: p.period ?? "" };
 }
 
 /**
@@ -56,7 +65,7 @@ function startingPrice(id: Id) {
  * (/services#social) and every panel stays in the HTML for search engines.
  */
 export function ServicesExplorer() {
-  const [tab, setTab] = useState<Id>("web");
+  const [tab, setTab] = useState<Id>(serviceDetails[0].id);
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const index = serviceDetails.findIndex((s) => s.id === tab);
@@ -212,7 +221,7 @@ function Panel({ s, i, hidden, next, onNext }: { s: ServiceDetail; i: number; hi
   const price = startingPrice(s.id);
   const group = pricing.find((g) => g.id === s.id);
   const quote = () => {
-    const detail: PlanDetail = { service: group?.service ?? "Something else", message: `Hi, I'm interested in ${s.title}. ` };
+    const detail: PlanDetail = { service: group?.service ?? (s.id === "seo" ? "SEO" : "Something else"), message: `Hi, I'm interested in ${s.title}. ` };
     window.dispatchEvent(new CustomEvent(PLAN_EVENT, { detail }));
   };
 
@@ -235,14 +244,14 @@ function Panel({ s, i, hidden, next, onNext }: { s: ServiceDetail; i: number; hi
           {price && (
             <p className="mt-5 text-[13px] text-text/70 sm:text-sm">
               From <span className="text-xl font-semibold text-text sm:text-2xl">{price.inr}</span>
-              {price.period} <span className="text-text/50">· {price.usd}{price.period}</span>
+              {price.period}
             </p>
           )}
           <div className="mt-4 flex flex-wrap gap-2 sm:mt-5">
             <a href="#contact" onClick={quote} className="pill-accent gap-1.5">
               Get a Free Quote <ArrowUpRight size={16} />
             </a>
-            <a href={`/pricing#${s.id}`} className="pill gap-1.5 bg-white/80 text-text hover:bg-white">
+            <a href={group ? `/pricing#${s.id}` : "/pricing"} className="pill gap-1.5 bg-white/80 text-text hover:bg-white">
               See Pricing
             </a>
           </div>

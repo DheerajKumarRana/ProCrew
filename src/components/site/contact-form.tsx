@@ -4,9 +4,10 @@ import { ArrowRight, CircleCheck } from "lucide-react";
 import { profile } from "@/content/profile";
 
 const services = [
-  "Website / Shopify store",
   "Social media management",
   "Marketing & ads",
+  "Website / Shopify store",
+  "SEO",
   "Website + marketing",
   "Something else",
 ];
