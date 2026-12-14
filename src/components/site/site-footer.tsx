@@ -50,7 +50,7 @@ export function SiteFooter({ cta }: { cta: string }) {
       </div>
       <div className="mt-8 flex flex-col gap-6 md:mt-14 md:gap-8 lg:mt-16 lg:flex-row lg:items-end lg:justify-between">
         <Reveal variant="left" delay={200}>
-          <Logo className="[&>span]:text-[1.6rem] sm:[&>span]:text-[2.6rem] md:[&>span]:text-[3.6rem]" markClassName="h-8 w-8 text-brand sm:h-12 sm:w-12 md:h-16 md:w-16" />
+          <Logo className="[&>span]:text-[1.6rem] sm:[&>span]:text-[2.6rem] md:[&>span]:text-[3.6rem]" markClassName="h-8 w-8 sm:h-12 sm:w-12 md:h-16 md:w-16" />
         </Reveal>
         <Stagger delay={400} step={110} margin="0px" className="grid grid-cols-2 gap-5 text-[11px] sm:grid-cols-3 sm:gap-8 sm:text-xs">
           <div>

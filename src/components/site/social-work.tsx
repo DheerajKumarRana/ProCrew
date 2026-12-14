@@ -31,7 +31,7 @@ export function SocialWork({ accounts, cta }: { accounts: SocialAccount[]; cta: 
           className="group block"
         >
           {/* Hover motion lives on this inner box: the outer link runs the reveal animation. */}
-          <div className="relative flex h-full flex-col rounded-2xl border border-line bg-white p-3.5 transition-[transform,box-shadow,border-color] duration-300 group-hover:-translate-y-1 group-hover:border-brand/40 group-hover:shadow-[0_18px_40px_-22px_rgba(11,107,242,0.45)] sm:p-5">
+          <div className="relative flex h-full flex-col rounded-2xl border border-line bg-white p-3.5 transition-[transform,box-shadow,border-color] duration-300 group-hover:-translate-y-1 group-hover:border-brand/40 group-hover:shadow-[0_18px_40px_-22px_rgba(255,102,0,0.45)] sm:p-5">
             <div className="flex items-start justify-between gap-2">
               {/* Story-style ring in Instagram colours around the brand initials. */}
               <span className="rounded-full bg-[conic-gradient(from_210deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#FEDA75)] p-[2px] transition-transform duration-500 group-hover:rotate-12">

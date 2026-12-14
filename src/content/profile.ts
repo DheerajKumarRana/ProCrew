@@ -4,8 +4,8 @@
 export const brand = {
   // Change this to your studio / team name. `wordmark` is how the logo sets
   // it: [regular part, bold part, lighter suffix].
-  name: "ProCrew Digital",
-  wordmark: ["Pro", "Crew", "Digital"] as [string, string, string],
+  name: "Snappy",
+  wordmark: ["", "Snappy", ""] as [string, string, string],
   founder: "Dheeraj Kumar Rana",
   tagline: "Web · Social Media · Marketing",
 };

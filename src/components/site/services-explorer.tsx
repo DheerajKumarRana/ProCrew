@@ -166,7 +166,7 @@ export function ServicesExplorer() {
                   onClick={() => open(s.id)}
                   className={cn(
                     "group relative flex w-full items-start gap-4 overflow-hidden rounded-2xl p-4 text-left transition-colors duration-300 xl:p-5",
-                    active ? "bg-brand text-white shadow-[0_18px_40px_-20px_rgba(11,107,242,0.8)]" : "bg-[#F6F8FB] hover:bg-brand-soft"
+                    active ? "bg-brand text-white shadow-[0_18px_40px_-20px_rgba(255,102,0,0.8)]" : "bg-[#FBF7F3] hover:bg-brand-soft"
                   )}
                 >
                   {/* Reading progress for the open tab. */}
@@ -279,7 +279,7 @@ function Panel({ s, i, hidden, next, onNext }: { s: ServiceDetail; i: number; hi
           const Icon = icons[o.icon];
           return (
             <div key={o.title} style={enter(k + 3)} className="animate-fade-up">
-              <div className="group relative h-full overflow-hidden rounded-2xl bg-[#F6F8FB] p-3.5 transition-colors duration-500 sm:p-5">
+              <div className="group relative h-full overflow-hidden rounded-2xl bg-[#FBF7F3] p-3.5 transition-colors duration-500 sm:p-5">
                 {/* Service colour washes up from the bottom on hover. */}
                 <span aria-hidden className={cn("absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100", s.tint)} />
                 <div className="relative flex items-start justify-between">

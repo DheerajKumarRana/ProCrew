@@ -56,7 +56,7 @@ export function WorkPreview({
       className="m-auto w-[min(980px,calc(100%-24px))] overflow-hidden rounded-3xl bg-white p-0 text-text shadow-2xl backdrop:bg-[#06183d]/60 backdrop:backdrop-blur-sm open:animate-[rv-scale_0.45s_cubic-bezier(0.22,1,0.36,1)]"
     >
       <div className="relative">
-        <div className="flex items-center gap-1.5 border-b border-line bg-[#F6F8FB] px-4 py-3">
+        <div className="flex items-center gap-1.5 border-b border-line bg-[#FBF7F3] px-4 py-3">
           <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />

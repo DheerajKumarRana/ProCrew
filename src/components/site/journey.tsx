@@ -131,7 +131,7 @@ export function Journey() {
               }}
               className={cn(
                 "shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors duration-300 sm:px-5 sm:py-2 sm:text-sm",
-                i === k ? "bg-brand text-white shadow-[0_8px_20px_-8px_rgba(11,107,242,0.7)]" : "text-text-muted hover:text-text"
+                i === k ? "bg-brand text-white shadow-[0_8px_20px_-8px_rgba(255,102,0,0.7)]" : "text-text-muted hover:text-text"
               )}
             >
               {s.label}
@@ -142,8 +142,8 @@ export function Journey() {
       <div className="relative">
       {/* Desktop route line + drifting particles, behind the cards. */}
       <svg aria-hidden viewBox="0 0 1200 220" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 hidden h-[220px] w-full overflow-visible lg:block short:h-[121px]">
-        <path className="journey-trace" d={PATH} fill="none" stroke="#0B6BF2" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="1 0" vectorEffect="non-scaling-stroke" />
-        <circle className="journey-runner invisible" r="6" fill="#0B6BF2" stroke="white" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+        <path className="journey-trace" d={PATH} fill="none" stroke="#FF6600" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="1 0" vectorEffect="non-scaling-stroke" />
+        <circle className="journey-runner invisible" r="6" fill="#FF6600" stroke="white" strokeWidth="3" vectorEffect="non-scaling-stroke" />
       </svg>
       {particles.map((p, i) => (
         <span key={i} aria-hidden className={cn("journey-particle pointer-events-none absolute hidden lg:block", p.pos)}>
@@ -170,7 +170,7 @@ export function Journey() {
                   )}
                   style={{ transform: `rotate(${tilts[i]}deg)` }}
                 />
-                <span className="journey-avatar absolute left-[calc(50%-23px)] top-[-23px] z-10 grid h-[46px] w-[46px] place-items-center lg:left-[calc(50%-28px)] lg:top-[-28px] lg:h-14 lg:w-14 rounded-full bg-brand text-white shadow-[0_10px_24px_-8px_rgba(11,107,242,0.7)] ring-[5px] ring-white lg:ring-[6px]">
+                <span className="journey-avatar absolute left-[calc(50%-23px)] top-[-23px] z-10 grid h-[46px] w-[46px] place-items-center lg:left-[calc(50%-28px)] lg:top-[-28px] lg:h-14 lg:w-14 rounded-full bg-brand text-white shadow-[0_10px_24px_-8px_rgba(255,102,0,0.7)] ring-[5px] ring-white lg:ring-[6px]">
                   <Icon size={20} strokeWidth={1.7} />
                 </span>
                 <div className="journey-body relative rounded-[20px] bg-white px-4 pb-4 pt-8 text-center sm:px-5 sm:pb-5 lg:rounded-[22px] lg:pt-10 shadow-[0_12px_30px_-14px_rgba(16,24,40,0.25)] transition-[translate] duration-500 ease-out group-hover:[translate:0_-6px] short:pb-4 short:pt-9">

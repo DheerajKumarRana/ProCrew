@@ -31,15 +31,15 @@ export default function ServicesPage() {
       {/* ───────────── Hero ───────────── */}
       <section data-hero className="relative overflow-hidden rounded-b-[28px] bg-brand px-5 pb-8 pt-28 text-white sm:px-6 sm:pb-10 sm:pt-32 md:rounded-[28px] md:px-12 lg:pb-12 lg:pt-40">
         <div aria-hidden className="pointer-events-none absolute -left-32 -top-40 h-[460px] w-[460px] rounded-full bg-white/10 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-52 right-[-8%] h-[520px] w-[520px] rounded-full bg-navy/60 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-52 right-[-8%] h-[520px] w-[520px] rounded-full bg-brand-dark/70 blur-3xl" />
         <div className="relative mx-auto max-w-3xl text-center">
           <Reveal variant="fade">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] backdrop-blur sm:text-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Services
+              <span className="h-1.5 w-1.5 rounded-full bg-white" /> Services
             </span>
           </Reveal>
           <h1 className="mt-4 text-[clamp(1.7rem,7.4vw,2.6rem)] font-normal leading-[1.12] tracking-[-0.035em] sm:mt-5 sm:text-5xl lg:text-[3.8rem]">
-            <SplitText text="One Crew for Your Social Media, Ads, Website & SEO" step={50} />
+            <SplitText text="One Team for Your Social Media, Ads, Website & SEO" step={50} />
           </h1>
           <Reveal delay={350}>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:mt-5 sm:text-base">
@@ -103,7 +103,7 @@ export default function ServicesPage() {
                 ))}
               </Stagger>
             </div>
-            <Reveal variant="right" delay={200} className="min-w-0 rounded-2xl bg-[#F6F8FB] p-4 sm:rounded-3xl sm:p-6 md:p-10">
+            <Reveal variant="right" delay={200} className="min-w-0 rounded-2xl bg-[#FBF7F3] p-4 sm:rounded-3xl sm:p-6 md:p-10">
               <ContactForm />
             </Reveal>
           </div>

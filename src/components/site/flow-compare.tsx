@@ -39,7 +39,7 @@ function Card({ tone, title, badge, steps, chips }: { tone: Tone; title: string;
       ref={ref}
       className={cn(
         "fc flex h-full flex-col rounded-2xl p-5 sm:rounded-3xl sm:p-8 short:p-6",
-        blue ? "bg-brand text-white" : "border border-line bg-[#F6F8FB] text-text",
+        blue ? "bg-brand text-white" : "border border-line bg-[#FBF7F3] text-text",
         inView && "in"
       )}
     >

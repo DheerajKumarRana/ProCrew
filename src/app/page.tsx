@@ -106,7 +106,7 @@ export default function Home() {
                 key={s.title}
                 href={`/services#${s.id}`}
                 data-slide
-                className="group relative flex min-h-[380px] w-[80%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-[#F6F8FB] sm:min-h-[470px] sm:w-[420px] short:min-h-[400px]"
+                className="group relative flex min-h-[380px] w-[80%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-[#FBF7F3] sm:min-h-[470px] sm:w-[420px] short:min-h-[400px]"
               >
                 <div className={cn("relative h-[170px] shrink-0 overflow-hidden sm:h-[240px] short:h-[190px]", s.tint)}>
                   {s.photo ? (
@@ -212,7 +212,7 @@ export default function Home() {
           <Reveal variant="scale" className="flex flex-1 flex-col">
             <div className="relative flex flex-1 flex-col justify-center overflow-hidden rounded-[20px] bg-brand text-white sm:rounded-[22px]">
               <div aria-hidden className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-white/10 blur-3xl" />
-              <div aria-hidden className="pointer-events-none absolute -bottom-48 right-[-10%] h-[560px] w-[560px] rounded-full bg-navy/60 blur-3xl" />
+              <div aria-hidden className="pointer-events-none absolute -bottom-48 right-[-10%] h-[560px] w-[560px] rounded-full bg-brand-dark/70 blur-3xl" />
               <Spotlight cta={cta} ctaExternal={ctaExternal} />
             </div>
           </Reveal>
@@ -245,7 +245,7 @@ export default function Home() {
                 ))}
               </Stagger>
             </div>
-            <Reveal variant="right" delay={200} className="min-w-0 rounded-2xl bg-[#F6F8FB] p-4 sm:rounded-3xl sm:p-6 md:p-10 short:p-7">
+            <Reveal variant="right" delay={200} className="min-w-0 rounded-2xl bg-[#FBF7F3] p-4 sm:rounded-3xl sm:p-6 md:p-10 short:p-7">
               <ContactForm />
             </Reveal>
           </div>

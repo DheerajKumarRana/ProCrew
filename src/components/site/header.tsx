@@ -42,12 +42,12 @@ export function Header() {
         className={cn(
           "mx-auto flex h-14 max-w-[1400px] items-center justify-between rounded-2xl border px-3.5 transition-all duration-500 sm:h-16 sm:px-4 md:px-7",
           solid || open
-            ? "border-brand/40 bg-white/95 text-text shadow-[0_8px_30px_-12px_rgba(11,107,242,0.25)]"
+            ? "border-brand/40 bg-white/95 text-text shadow-[0_8px_30px_-12px_rgba(255,102,0,0.25)]"
             : "border-transparent text-white"
         )}
       >
         <a href={home ? "#top" : "/"} onClick={() => setOpen(false)} aria-label="Home">
-          <Logo markClassName={solid || open ? "text-brand" : "text-white"} />
+          <Logo inverse={!(solid || open)} />
         </a>
 
         <nav className="hidden items-center gap-1.5 lg:flex" aria-label="Main">

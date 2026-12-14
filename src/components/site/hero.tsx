@@ -127,9 +127,9 @@ export function Hero({ cta, ctaExternal }: { cta: string; ctaExternal: boolean }
           on the left fading out so the wall shows through on the right. */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-br from-[#0B6BF2]/90 via-[#0A5FD8]/80 to-[#0A2A66]/95 lg:bg-none lg:[background:linear-gradient(90deg,#0B6BF2_0%,#0B6BF2_36%,rgba(11,107,242,0.72)_50%,rgba(11,107,242,0.12)_70%,rgba(11,107,242,0)_100%)]"
+        className="absolute inset-0 bg-gradient-to-br from-[#FF6600]/90 via-[#F25A00]/80 to-[#1A1410]/95 lg:bg-none lg:[background:linear-gradient(90deg,#FF6600_0%,#FF6600_36%,rgba(255,102,0,0.72)_50%,rgba(255,102,0,0.12)_70%,rgba(255,102,0,0)_100%)]"
       />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#0A2A66]/80 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#1A1410]/80 to-transparent" />
 
       <div className="relative mx-auto flex min-h-[600px] max-w-[1400px] flex-col px-5 pb-6 pt-[88px] sm:px-6 md:px-12 md:pb-8 md:pt-32 lg:min-h-[calc(100svh-1.75rem)]">
         <div className="my-auto max-w-[680px] py-4 md:py-6">

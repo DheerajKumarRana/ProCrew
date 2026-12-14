@@ -14,7 +14,7 @@ const services = [
 const budgets = ["Under ₹25,000", "₹25,000 – ₹75,000", "₹75,000 – ₹2,00,000", "₹2,00,000+", "Not sure yet"];
 
 /** Fired (on window) when a visitor picks a plan, to pre-fill this form. */
-export const PLAN_EVENT = "procrew:plan";
+export const PLAN_EVENT = "snappy:plan";
 export type PlanDetail = { service: string; message: string };
 
 type State = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };

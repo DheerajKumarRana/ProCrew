@@ -7,7 +7,7 @@
   html.lenis { scroll-behavior: auto; }
   body { @apply font-sans antialiased; }
   h1, h2, h3, h4 { @apply font-display tracking-tight; }
-  :focus-visible { outline: 2px solid #0B6BF2; outline-offset: 3px; border-radius: 6px; }
+  :focus-visible { outline: 2px solid #FF6600; outline-offset: 3px; border-radius: 6px; }
 
   /* Public site: light theme */
   .site { color-scheme: light; @apply min-h-dvh bg-canvas text-text; }
@@ -34,7 +34,7 @@
     @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-[13px] font-medium transition-all duration-300 sm:px-6 sm:py-3 sm:text-sm;
   }
   .pill-blue { @apply pill bg-brand text-white hover:bg-brand-dark; }
-  .pill-accent { @apply pill bg-accent font-semibold text-white shadow-[0_8px_24px_-10px_rgba(242,106,10,0.7)] hover:bg-accent-dark; }
+  .pill-accent { @apply pill bg-accent font-semibold text-white shadow-[0_8px_24px_-10px_rgba(26,20,16,0.7)] hover:bg-accent-dark; }
   .pill-white { @apply pill bg-white text-text hover:bg-white/90; }
   .pill-glass { @apply pill border border-white/30 bg-white/15 text-white backdrop-blur-md hover:bg-white/25; }
   .circle {

@@ -74,7 +74,7 @@ export function Pricing() {
           {/* Sliding highlight behind the active tab. */}
           <span
             aria-hidden
-            className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-brand shadow-[0_8px_20px_-8px_rgba(11,107,242,0.7)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-brand shadow-[0_8px_20px_-8px_rgba(255,102,0,0.7)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ transform: `translateX(${pricing.findIndex((g) => g.id === tab) * 100}%)` }}
           />
           {pricing.map((g) => (
@@ -114,7 +114,7 @@ export function Pricing() {
                   onClick={() => setTrackId(t.id)}
                   className={cn(
                     "flex items-start gap-2.5 rounded-2xl border-2 p-3 text-left transition-all duration-300 sm:gap-3 sm:p-4",
-                    on ? "border-brand bg-brand-soft/60 shadow-[0_12px_30px_-18px_rgba(11,107,242,0.8)]" : "border-line bg-white hover:border-brand/40"
+                    on ? "border-brand bg-brand-soft/60 shadow-[0_12px_30px_-18px_rgba(255,102,0,0.8)]" : "border-line bg-white hover:border-brand/40"
                   )}
                 >
                   <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors sm:h-10 sm:w-10", on ? "bg-brand text-white" : "bg-canvas text-text-muted")}>
@@ -153,7 +153,7 @@ export function Pricing() {
       {group.tracks && <WhichDesign />}
 
       {group.explainer && (
-        <div key={`ex-${tab}`} className="mx-auto mt-8 flex max-w-4xl animate-fade-up gap-3 rounded-2xl bg-[#F6F8FB] p-4 sm:mt-10 sm:gap-4 sm:p-6">
+        <div key={`ex-${tab}`} className="mx-auto mt-8 flex max-w-4xl animate-fade-up gap-3 rounded-2xl bg-[#FBF7F3] p-4 sm:mt-10 sm:gap-4 sm:p-6">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-brand shadow-sm sm:h-10 sm:w-10">
             <Camera size={17} />
           </span>
@@ -168,7 +168,7 @@ export function Pricing() {
       <Proof tab={tab} />
 
       {/* ── Add-ons ── */}
-      <div className="mt-12 rounded-2xl bg-[#F6F8FB] p-4 sm:mt-16 sm:rounded-3xl sm:p-7 md:p-9">
+      <div className="mt-12 rounded-2xl bg-[#FBF7F3] p-4 sm:mt-16 sm:rounded-3xl sm:p-7 md:p-9">
         <div className="flex flex-col gap-1.5 md:flex-row md:items-end md:justify-between md:gap-6">
           <h3 className="text-lg font-normal tracking-[-0.02em] sm:text-2xl">Add-ons</h3>
           <p className="text-[13px] text-text-muted sm:text-sm">Add any of these to a plan, or order them on their own.</p>
@@ -196,11 +196,11 @@ function PlanCard({ plan, index, onPick }: { plan: Plan; index: number; onPick: 
       style={{ animationDelay: `${index * 90}ms` }}
       className={cn(
         "relative flex animate-fade-up flex-col rounded-2xl p-5 sm:rounded-3xl sm:p-7",
-        hot ? "bg-navy text-white shadow-[0_30px_60px_-30px_rgba(10,42,102,0.8)] md:-my-3 md:py-10" : "border border-line bg-white"
+        hot ? "bg-navy text-white shadow-[0_30px_60px_-30px_rgba(26,20,16,0.8)] md:-my-3 md:py-10" : "border border-line bg-white"
       )}
     >
       {hot && (
-        <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[10px] font-semibold text-white sm:right-6 sm:top-6 sm:text-[11px]">
+        <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-[10px] font-semibold text-white sm:right-6 sm:top-6 sm:text-[11px]">
           <Sparkles size={11} /> Most popular
         </span>
       )}
@@ -237,7 +237,7 @@ function PlanCard({ plan, index, onPick }: { plan: Plan; index: number; onPick: 
                     key={item}
                     className={cn(
                       "rounded-full px-2.5 py-1 text-[11px] sm:text-xs",
-                      hot ? "bg-white/10 text-white/90" : "bg-[#F1F5FB] text-text"
+                      hot ? "bg-white/10 text-white/90" : "bg-[#FBF1E8] text-text"
                     )}
                   >
                     {item}
@@ -273,7 +273,7 @@ function PlanCard({ plan, index, onPick }: { plan: Plan; index: number; onPick: 
         onClick={onPick}
         className={cn(
           "group mt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[13px] font-semibold transition-colors duration-300 sm:mt-8 sm:text-sm",
-          hot ? "bg-accent text-white shadow-[0_10px_28px_-10px_rgba(242,106,10,0.75)] hover:bg-accent-dark" : "bg-brand text-white hover:bg-brand-dark"
+          hot ? "bg-brand text-white shadow-[0_10px_28px_-10px_rgba(255,102,0,0.75)] hover:bg-brand-dark" : "bg-brand text-white hover:bg-brand-dark"
         )}
       >
         {plan.custom ? "Talk to Us" : "Choose This Plan"}
@@ -288,7 +288,7 @@ function Checks({ items, hot, className }: { items: string[]; hot?: boolean; cla
     <ul className={cn("space-y-2.5 sm:space-y-3", className)}>
       {items.map((f) => (
         <li key={f} className="flex items-start gap-2.5 text-[13px] leading-snug sm:text-sm">
-          <span className={cn("mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full", hot ? "bg-accent text-white" : "bg-brand-soft text-brand")}>
+          <span className={cn("mt-px grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full", hot ? "bg-brand text-white" : "bg-brand-soft text-brand")}>
             <Check size={11} strokeWidth={3} />
           </span>
           <span className={hot ? "text-white/90" : "text-text"}>{f}</span>
@@ -319,7 +319,7 @@ function WhichDesign() {
       <h3 className="text-center text-base font-medium tracking-[-0.01em] sm:text-lg">Reference or Custom Design: which one is for me?</h3>
       <div className="mt-4 grid gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3">
         {ways.map(({ Icon, title, when, body }) => (
-          <div key={title} className="flex gap-3 rounded-2xl bg-[#F6F8FB] p-4 sm:gap-4 sm:p-5">
+          <div key={title} className="flex gap-3 rounded-2xl bg-[#FBF7F3] p-4 sm:gap-4 sm:p-5">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-brand shadow-sm sm:h-10 sm:w-10">
               <Icon size={17} />
             </span>

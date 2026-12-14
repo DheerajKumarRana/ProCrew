@@ -4,7 +4,7 @@ import { profile } from "@/content/profile";
 import { WhatsappIcon } from "./brand-icons";
 
 // Opens WhatsApp with a ready-to-send first message.
-const message = "Hi ProCrew Digital, I'd like to know more about your services.";
+const message = "Hi Snappy, I'd like to know more about your services.";
 
 /**
  * Floating WhatsApp chat button, bottom-right on every page, like most online

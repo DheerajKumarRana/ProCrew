@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-// Public site: light "sky" theme (canvas, brand blue, pastels).
+// Public site: light warm theme from the logo (brand orange, black, pastels).
 // Dashboard: dark ink surfaces with ivory type and a gold accent.
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
@@ -11,20 +11,21 @@ const config: Config = {
       // tightened so each one still fits in a single view.
       screens: { short: { raw: "(min-width: 1024px) and (max-height: 820px)" } },
       colors: {
-        canvas: { DEFAULT: "#E3EEFC", deep: "#CFE1FA" },
-        brand: { DEFAULT: "#0B6BF2", dark: "#0852C2", soft: "#E6F0FE" },
-        // Lead-generating buttons only (one CTA colour per page), with white
-        // semibold text. Kept a little deep so white text stays readable.
-        accent: { DEFAULT: "#F26A0A", dark: "#DC5A00", soft: "#FFF1E6" },
-        navy: "#0A2A66",
-        text: { DEFAULT: "#0B1220", muted: "#556070", faint: "#8B95A5" },
-        line: "#E4E9F0",
+        canvas: { DEFAULT: "#FFF1E6", deep: "#FFE2CC" },
+        brand: { DEFAULT: "#FF6600", dark: "#E05500", soft: "#FFF0E5" },
+        // Lead-generating buttons only (one CTA colour per page): black with
+        // white semibold text, so they stand out on the orange heroes too.
+        accent: { DEFAULT: "#1A1410", dark: "#000000", soft: "#F2EEEA" },
+        // Dark support colour (popular plan card, headings on tints).
+        navy: "#1A1410",
+        text: { DEFAULT: "#16120F", muted: "#5E5650", faint: "#968C84" },
+        line: "#EFE6DE",
         pastel: {
           lime: "#D9EE8F",
           lavender: "#BEB9FB",
           mint: "#AEE7DE",
           yellow: "#FBE46E",
-          sky: "#86BDF6",
+          sky: "#FFB98A",
           orange: "#FF8B33",
         },
         ink: {

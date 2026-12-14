@@ -5,8 +5,8 @@ const styles = {
   blue: { pill: "bg-brand text-white group-hover:bg-brand-dark", circle: "bg-brand text-white group-hover:bg-brand-dark" },
   // Lead-generating actions (book a call, get a quote, start a project).
   accent: {
-    pill: "bg-accent font-semibold text-white shadow-[0_10px_28px_-10px_rgba(242,106,10,0.75)] group-hover:bg-accent-dark",
-    circle: "bg-accent text-white shadow-[0_10px_28px_-10px_rgba(242,106,10,0.75)] group-hover:bg-accent-dark",
+    pill: "bg-accent font-semibold text-white shadow-[0_10px_28px_-10px_rgba(26,20,16,0.75)] group-hover:bg-accent-dark",
+    circle: "bg-accent text-white shadow-[0_10px_28px_-10px_rgba(26,20,16,0.75)] group-hover:bg-accent-dark",
   },
   white: { pill: "bg-white text-text", circle: "bg-white text-text" },
   glass: { pill: "bg-white/85 text-text backdrop-blur", circle: "bg-white/30 text-white backdrop-blur border border-white/40" },
