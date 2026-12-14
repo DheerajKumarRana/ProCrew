@@ -515,7 +515,7 @@ export const pricing: PricingGroup[] = [
     id: "web",
     label: "Web Development",
     service: "Website / Shopify store",
-    intro: "One-time, fixed prices. Pick your platform, then choose whether we design your site from scratch or build it from 4–5 reference websites you choose.",
+    intro: "One-time, fixed price. No hidden costs.",
     note: "Domain, hosting, the Shopify plan (for stores), paid themes and paid apps are billed by the provider at cost, with no markup from us. Payment is 50% to start and 50% before launch.",
     tracks: [
       {
@@ -564,7 +564,7 @@ export const pricing: PricingGroup[] = [
       {
         id: "nextjs",
         label: "Business Website",
-        hint: "Built on Next.js, for services, brands & portfolios",
+        hint: "Next.js sites for services, brands & portfolios",
         plans: [
           {
             name: "Reference Website",
@@ -611,7 +611,7 @@ export const pricing: PricingGroup[] = [
     id: "social",
     label: "Social Media",
     service: "Social media management",
-    intro: "Introductory monthly rates for content, shoots and daily page management that keep your brand growing. No lock-in.",
+    intro: "Introductory monthly rates. No lock-in.",
     note: "Plans are monthly with no lock-in. Models, makeup artists and location rentals are arranged and charged separately if needed.",
     plans: [
       {
@@ -660,7 +660,7 @@ export const pricing: PricingGroup[] = [
     id: "marketing",
     label: "Marketing",
     service: "Marketing & ads",
-    intro: "Meta ads management for Facebook and Instagram that reaches the right people and brings enquiries and sales.",
+    intro: "Meta ads for Facebook & Instagram. Monthly fee, no lock-in.",
     note: "Your ad budget is paid directly to Meta from your own account. Ad creative production beyond your social media plan may be charged separately.",
     plans: [
       {

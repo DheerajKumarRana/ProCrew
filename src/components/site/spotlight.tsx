@@ -170,7 +170,7 @@ export function Spotlight({ cta, ctaExternal }: { cta: string; ctaExternal: bool
 
       {/* ── The pitch ── */}
       <div className="relative z-10 max-w-xl">
-        <h2 className="text-[1.6rem] font-light leading-[1.15] tracking-[-0.03em] sm:text-[2.4rem] md:text-[3.2rem] md:leading-[1.08] lg:text-[3.6rem] short:text-[3rem]">
+        <h2 className="h-section text-white">
           <SplitText text="Ready to Grow Your Brand Online?" delay={250} />
         </h2>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-white/85 sm:mt-4 sm:text-[15px] md:mt-5 md:text-base">

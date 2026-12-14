@@ -55,11 +55,11 @@ export default function Home() {
       <main className="relative z-10 mt-2 overflow-hidden rounded-[28px] bg-white shadow-[0_12px_40px_-12px_rgba(16,24,40,0.10)]">
         {/* ───────────── About statement ───────────── */}
         <section id="about" className={section}>
-          <div className="relative z-20 mx-auto max-w-4xl text-center">
+          <div className="relative z-20 mx-auto max-w-7xl text-center">
             <Reveal variant="fade">
               <p className="text-xs text-brand sm:text-sm">Who we are</p>
             </Reveal>
-            <h2 className="mt-2.5 text-[1.15rem] font-normal leading-[1.45] tracking-[-0.015em] sm:text-[1.6rem] sm:leading-[1.38] md:mt-4 md:text-[2.6rem] md:leading-[1.18] md:tracking-[-0.03em] short:text-[2.1rem]">
+            <h2 className="h-section mt-2.5 !leading-[1.35] md:mt-4 md:!leading-[1.22]">
               <SplitText text={about.statement} step={22} />
             </h2>
             <Reveal delay={500}>
@@ -73,12 +73,12 @@ export default function Home() {
 
         {/* ───────────── How we save you money ───────────── */}
         <section id="how" className={section}>
-          <div className="mx-auto max-w-2xl text-center">
+          <div className="mx-auto max-w-5xl text-center">
             <h2 className="h-section">
               <SplitText text="Same Trust. Same Product. Lower Price." />
             </h2>
             <Reveal delay={250}>
-              <p className="lead mt-4 md:mt-5">
+              <p className="lead mx-auto mt-4 max-w-2xl md:mt-5">
                 With an agency, you pay for the company in the middle. With us, you work directly with the professionals who do the work.
               </p>
             </Reveal>

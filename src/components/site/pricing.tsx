@@ -69,7 +69,7 @@ export function Pricing() {
   return (
     <div ref={top} className="scroll-mt-24">
       {/* ── Switches ── */}
-      <div className="flex flex-col items-center gap-3 sm:gap-4">
+      <div className="flex flex-col items-center gap-3">
         <div role="tablist" aria-label="Service" className="relative grid w-full max-w-md grid-cols-3 rounded-full bg-canvas p-1">
           {/* Sliding highlight behind the active tab. */}
           <span
@@ -95,13 +95,9 @@ export function Pricing() {
           ))}
         </div>
 
-        {/* key: the intro fades in again when the tab changes. */}
-        <p key={tab} className="lead max-w-xl animate-fade-up text-center">
-          {group.intro}
-        </p>
-
+        {/* Websites: a small platform switch (Shopify / Next.js). */}
         {group.tracks && track && (
-          <div role="radiogroup" aria-label="Platform" className="mt-1 grid w-full max-w-xl grid-cols-2 gap-2 sm:gap-3">
+          <div role="radiogroup" aria-label="Platform" className="flex flex-wrap justify-center gap-2">
             {group.tracks.map((t) => {
               const on = t.id === track.id;
               const Icon = t.id === "shopify" ? ShoppingBag : Code2;
@@ -113,22 +109,29 @@ export function Pricing() {
                   aria-checked={on}
                   onClick={() => setTrackId(t.id)}
                   className={cn(
-                    "flex items-start gap-2.5 rounded-2xl border-2 p-3 text-left transition-all duration-300 sm:gap-3 sm:p-4",
-                    on ? "border-brand bg-brand-soft/60 shadow-[0_12px_30px_-18px_rgba(255,102,0,0.8)]" : "border-line bg-white hover:border-brand/40"
+                    "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition-colors duration-300 sm:text-[13px]",
+                    on ? "border-brand bg-brand-soft text-brand" : "border-line bg-white text-text-muted hover:border-brand/40 hover:text-text"
                   )}
                 >
-                  <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors sm:h-10 sm:w-10", on ? "bg-brand text-white" : "bg-canvas text-text-muted")}>
-                    <Icon size={17} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className={cn("block text-[13px] font-semibold sm:text-[15px]", on ? "text-navy" : "text-text")}>{t.label}</span>
-                    <span className="mt-0.5 block text-[11px] leading-snug text-text-muted sm:text-xs">{t.hint}</span>
-                  </span>
+                  <Icon size={14} />
+                  {t.label}
                 </button>
               );
             })}
           </div>
         )}
+
+        {/* One short line; key: it fades in again when the tab or platform changes. */}
+        <p key={`${tab}-${track?.id}`} className="max-w-xl animate-fade-up text-center text-[13px] text-text-muted sm:text-sm">
+          {track && (
+            <>
+              {track.hint}
+              <span className="hidden sm:inline"> · </span>
+              <br className="sm:hidden" />
+            </>
+          )}
+          {group.intro}
+        </p>
       </div>
 
       {/* ── Plans ── */}

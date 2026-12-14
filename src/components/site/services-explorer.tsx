@@ -235,7 +235,7 @@ function Panel({ s, i, hidden, next, onNext }: { s: ServiceDetail; i: number; hi
             <span className="h-3 w-px bg-navy/20" />
             {s.short}
           </span>
-          <h2 id={`panel-${s.id}-title`} className="mt-4 text-[1.7rem] font-normal leading-[1.1] tracking-[-0.03em] text-text sm:text-[2.4rem] xl:text-[2.8rem]">
+          <h2 id={`panel-${s.id}-title`} className="h-section mt-4">
             {s.title}
           </h2>
           <p className="mt-2 text-[15px] font-medium text-navy sm:text-lg">{s.tagline}</p>

@@ -37,7 +37,14 @@ export function Header() {
   }, [path]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5">
+    // Over the hero the bar sits lower, with room above it; once it turns
+    // solid on scroll it moves back up to the top.
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-[padding] duration-500 md:px-5",
+        !(solid || open) && "pt-5 md:pt-10"
+      )}
+    >
       <div
         className={cn(
           "mx-auto flex h-14 max-w-[1400px] items-center justify-between rounded-2xl border px-3.5 transition-all duration-500 sm:h-16 sm:px-4 md:px-7",

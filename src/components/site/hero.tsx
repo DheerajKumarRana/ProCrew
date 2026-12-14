@@ -131,8 +131,8 @@ export function Hero({ cta, ctaExternal }: { cta: string; ctaExternal: boolean }
       />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#1A1410]/80 to-transparent" />
 
-      <div className="relative mx-auto flex min-h-[600px] max-w-[1400px] flex-col px-5 pb-6 pt-[88px] sm:px-6 md:px-12 md:pb-8 md:pt-32 lg:min-h-[calc(100svh-1.75rem)]">
-        <div className="my-auto max-w-[680px] py-4 md:py-6">
+      <div className="relative mx-auto flex min-h-[600px] max-w-[1400px] flex-col px-5 pb-6 pt-[100px] sm:px-6 md:px-12 md:pb-8 md:pt-36 lg:h-[calc(100svh-2.5rem)] lg:min-h-[560px] lg:pb-6 lg:pt-28">
+        <div className="my-auto max-w-[680px] py-4 md:py-6 lg:py-0">
           <div className="mb-4 flex animate-fade-up items-center gap-2.5 text-xs text-white/85 sm:mb-5 sm:gap-3 sm:text-sm md:mb-6">
             <span className="flex gap-0.5">
               {Array.from({ length: 5 }).map((_, i) => (
@@ -143,7 +143,7 @@ export function Hero({ cta, ctaExternal }: { cta: string; ctaExternal: boolean }
             </span>
             {hero.proof}
           </div>
-          <h1 className="text-[clamp(1.7rem,7.6vw,2.75rem)] font-light leading-[1.08] tracking-[-0.04em] sm:text-6xl sm:leading-[1.02] lg:text-[4.6rem] short:text-[3.9rem]">
+          <h1 className="text-[clamp(1.7rem,7.6vw,2.75rem)] font-light leading-[1.08] tracking-[-0.04em] sm:text-6xl sm:leading-[1.02] lg:text-[min(4.6rem,8.5svh)]">
             {hero.lines.map((l, i) => (
               <span key={l} className="block overflow-hidden pb-[0.06em]">
                 <span
