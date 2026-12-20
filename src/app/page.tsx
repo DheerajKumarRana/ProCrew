@@ -30,6 +30,7 @@ import {
   profile,
   workSites,
   services,
+  showPricing,
   socialWork,
 } from "@/content/profile";
 import { cn } from "@/lib/utils";
@@ -95,10 +96,12 @@ export default function Home() {
               </h2>
             }
             aside={
-              <a href="/pricing" className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-brand sm:text-sm">
-                See plans & pricing
-                <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:rotate-45" />
-              </a>
+              showPricing ? (
+                <a href="/pricing" className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-brand sm:text-sm">
+                  See plans & pricing
+                  <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:rotate-45" />
+                </a>
+              ) : undefined
             }
           >
             {services.map((s) => (
@@ -191,7 +194,11 @@ export default function Home() {
               </p>
             </Reveal>
           </div>
-          <SocialWork accounts={socialWork} cta="/pricing#social" />
+          <SocialWork
+            accounts={socialWork}
+            cta={showPricing ? "/pricing#social" : "/services#social"}
+            ctaLabel={showPricing ? "See social media plans" : "See social media services"}
+          />
         </section>
 
         {/* ───────────── Recent work ───────────── */}

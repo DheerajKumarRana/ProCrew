@@ -1,5 +1,5 @@
 import { MapPin } from "lucide-react";
-import { brand, profile } from "@/content/profile";
+import { brand, profile, showPricing } from "@/content/profile";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 import { Reveal, Stagger } from "./reveal";
@@ -24,7 +24,7 @@ export function SiteFooter({ cta }: { cta: string }) {
             { label: "Home", href: "/#top" },
             { label: "About Us", href: "/#about" },
             { label: "Our Services", href: "/services" },
-            { label: "Pricing", href: "/pricing" },
+            ...(showPricing ? [{ label: "Pricing", href: "/pricing" }] : []),
           ]}
         />
         <FooterCol

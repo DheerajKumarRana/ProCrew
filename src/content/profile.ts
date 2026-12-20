@@ -10,6 +10,9 @@ export const brand = {
   tagline: "Web · Social Media · Marketing",
 };
 
+// Flip to true to show the Pricing page and all links to it again.
+export const showPricing = false;
+
 export const profile = {
   name: brand.founder,
   email: "dheerajkumarrana9717@gmail.com",
@@ -354,6 +357,21 @@ export const clients: Client[] = [
     image: "/work/puresightt.jpg",
   },
   {
+    name: "Sahyara",
+    service: "Web development",
+    summary: "Shopify store for a Dubai-based women's contemporary fashion label blending Indian heritage with modern silhouettes and UAE-wide delivery.",
+    url: "https://sahyara.com/",
+    image: "/work/sahyara.jpg",
+    country: "UAE",
+  },
+  {
+    name: "Furniqos",
+    service: "Web development",
+    summary: "Custom website for a luxury furniture sourcing and interior design brand showcasing residential and commercial furniture, wardrobes and décor.",
+    url: "https://www.furniqos.com/",
+    image: "/work/furniqos.jpg",
+  },
+  {
     name: "The Elite Crest",
     service: "Web development",
     summary: "Next.js website for a podcast on real stories of Indian entrepreneurs, with episodes, guest and sponsor sign-ups.",
@@ -395,6 +413,8 @@ export const clients: Client[] = [
 ];
 
 export const recentWork = [
+  { name: "Sahyara", tag: "Shopify store", url: "https://sahyara.com/", image: "/work/sahyara.jpg" },
+  { name: "Furniqos", tag: "Custom website", url: "https://www.furniqos.com/", image: "/work/furniqos.jpg" },
   { name: "The Elite Crest", tag: "Next.js website", url: "https://www.theelitecrest.com/", image: "/work/elitecrest.jpg" },
   { name: "Nutado", tag: "Shopify store", url: "https://www.nutadoworld.com/", image: "/work/nutado.jpg" },
   { name: "PawPlay", tag: "Shopify store", url: "https://pawplay.in/", image: "/work/pawplay.jpg" },

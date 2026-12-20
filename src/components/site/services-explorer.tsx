@@ -26,7 +26,7 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { groupPlans, pricing, pricingAddons, serviceDetails, socialWork, workSites, profile, type ServiceDetail, type ServiceIcon } from "@/content/profile";
+import { groupPlans, pricing, pricingAddons, serviceDetails, showPricing, socialWork, workSites, profile, type ServiceDetail, type ServiceIcon } from "@/content/profile";
 import { cn } from "@/lib/utils";
 import { ServiceMockup } from "./mockups";
 import { InstagramIcon, WhatsappIcon } from "./brand-icons";
@@ -251,9 +251,11 @@ function Panel({ s, i, hidden, next, onNext }: { s: ServiceDetail; i: number; hi
             <a href="#contact" onClick={quote} className="pill-accent gap-1.5">
               Get a Free Quote <ArrowUpRight size={16} />
             </a>
-            <a href={group ? `/pricing#${s.id}` : "/pricing"} className="pill gap-1.5 bg-white/80 text-text hover:bg-white">
-              See Pricing
-            </a>
+            {showPricing && (
+              <a href={group ? `/pricing#${s.id}` : "/pricing"} className="pill gap-1.5 bg-white/80 text-text hover:bg-white">
+                See Pricing
+              </a>
+            )}
           </div>
         </div>
         {/* Animated mockup of the service. */}

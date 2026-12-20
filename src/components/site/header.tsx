@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, Phone, X } from "lucide-react";
-import { profile } from "@/content/profile";
+import { profile, showPricing } from "@/content/profile";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +12,7 @@ const links = [
   { href: "/#about", label: "About Us" },
   { href: "/services", label: "Services" },
   { href: "/#work", label: "Work" },
-  { href: "/pricing", label: "Pricing" },
+  ...(showPricing ? [{ href: "/pricing", label: "Pricing" }] : []),
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -47,17 +47,17 @@ export function Header() {
     >
       <div
         className={cn(
-          "mx-auto flex h-14 max-w-[1400px] items-center justify-between rounded-2xl border px-3.5 transition-all duration-500 sm:h-16 sm:px-4 md:px-7",
+          "mx-auto flex h-14 max-w-[1400px] items-center justify-between rounded-2xl border px-3.5 transition-all duration-500 sm:h-16 sm:px-4 md:px-7 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4",
           solid || open
             ? "border-brand/40 bg-white/95 text-text shadow-[0_8px_30px_-12px_rgba(255,102,0,0.25)]"
             : "border-transparent text-white"
         )}
       >
-        <a href={home ? "#top" : "/"} onClick={() => setOpen(false)} aria-label="Home">
+        <a href={home ? "#top" : "/"} onClick={() => setOpen(false)} aria-label="Home" className="lg:justify-self-start">
           <Logo inverse={!(solid || open)} />
         </a>
 
-        <nav className="hidden items-center gap-1.5 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1.5 whitespace-nowrap lg:flex lg:justify-self-center" aria-label="Main">
           {links.map((l) => (
             <a
               key={l.href}
@@ -74,7 +74,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 lg:justify-self-end">
           {/* Phone: the full number on wide screens, a call button elsewhere. */}
           <a
             href={`tel:${profile.phone.replace(/\s/g, "")}`}

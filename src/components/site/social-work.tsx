@@ -18,7 +18,15 @@ const tints = ["bg-pastel-sky/40", "bg-pastel-lavender/50", "bg-pastel-mint/50",
  * Grid of Instagram accounts we manage. Each card links to the live profile;
  * the last card invites the visitor to be next.
  */
-export function SocialWork({ accounts, cta }: { accounts: SocialAccount[]; cta: string }) {
+export function SocialWork({
+  accounts,
+  cta,
+  ctaLabel = "See social media plans",
+}: {
+  accounts: SocialAccount[];
+  cta: string;
+  ctaLabel?: string;
+}) {
   return (
     <Stagger step={60} className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
       {accounts.map((a, i) => (
@@ -63,7 +71,7 @@ export function SocialWork({ accounts, cta }: { accounts: SocialAccount[]; cta: 
           </span>
           <div>
             <h3 className="text-[13px] font-medium leading-snug sm:text-[15px]">Your brand next?</h3>
-            <p className="mt-0.5 text-[11px] text-white/75 sm:text-xs">See social media plans</p>
+            <p className="mt-0.5 text-[11px] text-white/75 sm:text-xs">{ctaLabel}</p>
           </div>
         </div>
       </a>

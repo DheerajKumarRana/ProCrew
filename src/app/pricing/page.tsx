@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { BadgeCheck, Check, KeyRound, LifeBuoy, Mail, MessageCircle, Phone, Plus, Users } from "lucide-react";
 import { Header } from "@/components/site/header";
 import { WhatsappButton } from "@/components/site/whatsapp-button";
@@ -9,13 +10,14 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { ContactRow } from "@/components/site/contact-row";
 import { ArrowLink } from "@/components/site/arrow-link";
 import { Reveal, SplitText, Stagger } from "@/components/site/reveal";
-import { pricingFaqs, pricingIncludes, profile } from "@/content/profile";
+import { pricingFaqs, pricingIncludes, profile, showPricing } from "@/content/profile";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description:
     "Fixed, transparent pricing for websites, Shopify stores, social media management and ads. Agency quality at freelance prices, with 20 days of free support.",
   alternates: { canonical: "/pricing" },
+  ...(showPricing ? {} : { robots: { index: false, follow: false } }),
 };
 
 const includeIcons = [BadgeCheck, Users, LifeBuoy, KeyRound];
@@ -24,6 +26,7 @@ const includeIcons = [BadgeCheck, Users, LifeBuoy, KeyRound];
 const section = "relative scroll-mt-20 px-5 py-10 sm:px-6 md:px-12 md:py-16";
 
 export default function PricingPage() {
+  if (!showPricing) notFound();
   const cta = profile.bookingUrl || "#contact";
   const ctaExternal = Boolean(profile.bookingUrl);
 
