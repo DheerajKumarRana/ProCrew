@@ -1,4 +1,3 @@
-import { MapPin } from "lucide-react";
 import { brand, profile, showPricing } from "@/content/profile";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
@@ -43,7 +42,6 @@ export function SiteFooter({ cta }: { cta: string }) {
           links={[
             { label: profile.email, href: `mailto:${profile.email}` },
             { label: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
-            { label: profile.location, href: "/#contact" },
             { label: "Book a Free Call", href: cta },
           ]}
         />
@@ -52,7 +50,7 @@ export function SiteFooter({ cta }: { cta: string }) {
         <Reveal variant="left" delay={200}>
           <Logo className="[&>span]:text-[1.6rem] sm:[&>span]:text-[2.6rem] md:[&>span]:text-[3.6rem]" markClassName="h-8 w-8 sm:h-12 sm:w-12 md:h-16 md:w-16" />
         </Reveal>
-        <Stagger delay={400} step={110} margin="0px" className="grid grid-cols-2 gap-5 text-[11px] sm:grid-cols-3 sm:gap-8 sm:text-xs">
+        <Stagger delay={400} step={110} margin="0px" className="grid grid-cols-2 gap-5 text-[11px] sm:gap-8 sm:text-xs">
           <div>
             <div className="text-text-faint">{brand.name}</div>
             <div className="mt-1 text-text">© {new Date().getFullYear()} All rights reserved.</div>
@@ -60,12 +58,6 @@ export function SiteFooter({ cta }: { cta: string }) {
           <div>
             <div className="text-text-faint">Founded by</div>
             <div className="mt-1 text-text">{brand.founder}</div>
-          </div>
-          <div>
-            <div className="text-text-faint">Based in</div>
-            <div className="mt-1 flex items-center gap-1 text-text">
-              <MapPin size={12} /> {profile.location}
-            </div>
           </div>
         </Stagger>
       </div>

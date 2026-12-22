@@ -4,8 +4,8 @@
 export const brand = {
   // Change this to your studio / team name. `wordmark` is how the logo sets
   // it: [regular part, bold part, lighter suffix].
-  name: "Snappy",
-  wordmark: ["", "Snappy", ""] as [string, string, string],
+  name: "Snapp",
+  wordmark: ["", "Snapp", ""] as [string, string, string],
   founder: "Dheeraj Kumar Rana",
   tagline: "Web · Social Media · Marketing",
 };
@@ -15,13 +15,12 @@ export const showPricing = false;
 
 export const profile = {
   name: brand.founder,
-  email: "dheerajkumarrana9717@gmail.com",
-  phone: "+91 95990 94293",
-  whatsapp: "https://wa.me/919599094293",
+  email: "teamsnappsupport@gmail.com",
+  phone: "+91 92208 86339",
+  whatsapp: "https://wa.me/919220886339",
   linkedin: "https://www.linkedin.com/in/dheeraj-kumar-rana",
   github: "https://github.com/DheerajKumarRana",
   instagram: "",
-  location: "Delhi NCR, India",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://dheerajkumarrana.site",
   // Optional Calendly / Cal.com link for "Book a call". Empty = scroll to the contact form.
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "",

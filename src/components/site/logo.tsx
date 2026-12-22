@@ -7,7 +7,7 @@ const HALF = "M902 214H1126L527 813A145 145 0 0 0 632 1057H787L628 1217A305 305 
 const BAR = "M1378 214H1602L937 879H713Z";
 
 /**
- * Snappy mark: a white monogram on a rounded orange tile, like the app icon.
+ * Snapp mark: a white monogram on a rounded orange tile, like the app icon.
  * `inverse` swaps it to an orange monogram on a white tile, for the orange hero.
  */
 export function LogoMark({ className, inverse }: { className?: string; inverse?: boolean }) {

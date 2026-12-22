@@ -12,3 +12,7 @@ next-env.d.ts
 # outreach database (your leads and email history)
 data/*.db
 data/*.db-*
+
+# Personal files kept in the project folder: never commit these (public repo)
+*recovery-codes*
+/*.pdf
