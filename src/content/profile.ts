@@ -477,6 +477,7 @@ export const faqs = [
 // "Social media work" section. `category` is optional (a small label).
 export type SocialAccount = { name: string; handle: string; category?: string };
 export const socialWork: SocialAccount[] = [
+  { name: "Cockroach Janta Party", handle: "cockroachjantaparty" },
   { name: "Dulnair", handle: "dulnair" },
   { name: "Kanishq Jewellers", handle: "kanishq_jewellers", category: "Jewellery" },
   { name: "Lagan Sweets", handle: "lagan_sweets", category: "Sweets" },
@@ -488,6 +489,7 @@ export const socialWork: SocialAccount[] = [
   { name: "Ethereal Touch", handle: "etherealtouchbysiya", category: "Skincare" },
   { name: "Sunrise International School", handle: "sunrise_international.school", category: "Education" },
   { name: "Arcilla Ceramique", handle: "arcillaceramique", category: "Ceramics" },
+  { name: "Jatin Posts", handle: "jatinposts" },
 ];
 
 // ─────────────────────────── Pricing page ───────────────────────────

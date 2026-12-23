@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { env, smtpConfigured } from "@/lib/env";
 import { sendMail } from "@/lib/mail";
+import { saveLeadToSheet, sheetConfigured } from "@/lib/leads-sheet";
 
 const Enquiry = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(120),
@@ -32,28 +33,38 @@ export async function POST(req: Request) {
   const d = parsed.data;
   if (d.company) return Response.json({ ok: true }); // bot filled the honeypot
 
-  if (!smtpConfigured() || !env.ownerEmail) {
-    console.error("[contact] SMTP_USER / SMTP_PASS not set; enquiry not delivered.");
+  const toSheet = sheetConfigured();
+  const toEmail = smtpConfigured() && Boolean(env.ownerEmail);
+  if (!toSheet && !toEmail) {
+    console.error("[contact] Neither LEADS_SHEET_URL/SECRET nor SMTP_USER/PASS is set; enquiry not delivered.");
     return Response.json({ error: "The contact form isn't connected yet." }, { status: 503 });
   }
 
-  try {
-    await sendMail({
-      to: env.ownerEmail,
-      replyTo: d.email,
-      subject: `New enquiry: ${d.name}${d.website ? ` (${d.website})` : ""}`,
-      text: [
-        `Name: ${d.name}`,
-        `Email: ${d.email}`,
-        `Website: ${d.website || "-"}`,
-        `Service: ${d.service || "-"}`,
-        `Budget: ${d.budget || "-"}`,
-        "",
-        d.message,
-      ].join("\n"),
-    });
-  } catch (err) {
-    console.error("[contact] send failed", err);
+  // Save to the Google Sheet and email the owner at the same time. The visitor
+  // sees success if at least one of them worked, so a lead is never lost.
+  const lead = { name: d.name, email: d.email, website: d.website, service: d.service, budget: d.budget, message: d.message };
+  const jobs: Promise<unknown>[] = [];
+  if (toSheet) jobs.push(saveLeadToSheet(lead).catch((err) => { console.error("[contact] sheet save failed", err); throw err; }));
+  if (toEmail) {
+    jobs.push(
+      sendMail({
+        to: env.ownerEmail,
+        replyTo: d.email,
+        subject: `New enquiry: ${d.name}${d.website ? ` (${d.website})` : ""}`,
+        text: [
+          `Name: ${d.name}`,
+          `Email: ${d.email}`,
+          `Website: ${d.website || "-"}`,
+          `Service: ${d.service || "-"}`,
+          `Budget: ${d.budget || "-"}`,
+          "",
+          d.message,
+        ].join("\n"),
+      }).catch((err) => { console.error("[contact] send failed", err); throw err; }),
+    );
+  }
+  const results = await Promise.allSettled(jobs);
+  if (!results.some((r) => r.status === "fulfilled")) {
     return Response.json({ error: "Couldn't send your message right now." }, { status: 502 });
   }
 

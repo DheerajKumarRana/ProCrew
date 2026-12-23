@@ -19,6 +19,11 @@ export const env = {
   senderName: process.env.SENDER_NAME || "Dheeraj Kumar Rana",
   // Where contact-form enquiries are delivered.
   ownerEmail: process.env.OWNER_EMAIL || process.env.SMTP_USER || "",
+  // Google Apps Script web app that appends each enquiry to the leads sheet.
+  leadsSheet: {
+    url: process.env.LEADS_SHEET_URL || "",
+    secret: process.env.LEADS_SHEET_SECRET || "",
+  },
   outreachEnabled: bool(process.env.OUTREACH_ENABLED),
   dashboardPassword: process.env.DASHBOARD_PASSWORD || "",
   authSecret: process.env.AUTH_SECRET || "",
