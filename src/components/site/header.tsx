@@ -13,6 +13,7 @@ const links = [
   { href: "/services", label: "Services" },
   { href: "/#work", label: "Work" },
   ...(showPricing ? [{ href: "/pricing", label: "Pricing" }] : []),
+  { href: "/careers", label: "Careers" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -21,7 +22,10 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const path = usePathname();
   const home = path === "/";
-  // "Get Started" goes to the contact form on the current page (every page has one).
+  // "Get Started" goes to the contact form on the current page; the careers
+  // pages have no contact form, so there it goes to the home page's.
+  const start = path.startsWith("/careers") ? "/#contact" : "#contact";
+  const isActive = (href: string) => href === path || (href !== "/" && path.startsWith(`${href}/`));
 
   useEffect(() => {
     // Turn solid before the blue hero ends, so the white menu text never sits
@@ -62,11 +66,11 @@ export function Header() {
             <a
               key={l.href}
               href={l.href}
-              aria-current={l.href === path ? "page" : undefined}
+              aria-current={isActive(l.href) ? "page" : undefined}
               className={cn(
                 "rounded-full px-4 py-2 text-sm transition",
                 solid ? "text-text-muted hover:bg-brand-soft hover:text-brand" : "bg-white/15 hover:bg-white/25",
-                l.href === path && (solid ? "bg-brand-soft text-brand" : "bg-white text-brand hover:bg-white")
+                isActive(l.href) && (solid ? "bg-brand-soft text-brand" : "bg-white text-brand hover:bg-white")
               )}
             >
               {l.label}
@@ -91,7 +95,7 @@ export function Header() {
             <span className="hidden whitespace-nowrap xl:inline">{profile.phone}</span>
           </a>
           <a
-            href="#contact"
+            href={start}
             className="pill-accent hidden !px-5 !py-2.5 sm:inline-flex"
           >
             Get Started
@@ -115,7 +119,7 @@ export function Header() {
               {l.label}
             </a>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)} className="pill-accent mt-2 w-full">Get Started</a>
+          <a href={start} onClick={() => setOpen(false)} className="pill-accent mt-2 w-full">Get Started</a>
         </nav>
       )}
     </header>

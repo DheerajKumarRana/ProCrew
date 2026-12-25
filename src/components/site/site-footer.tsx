@@ -24,6 +24,7 @@ export function SiteFooter({ cta }: { cta: string }) {
             { label: "About Us", href: "/#about" },
             { label: "Our Services", href: "/services" },
             ...(showPricing ? [{ label: "Pricing", href: "/pricing" }] : []),
+            { label: "Careers", href: "/careers" },
           ]}
         />
         <FooterCol
@@ -57,7 +58,7 @@ export function SiteFooter({ cta }: { cta: string }) {
           </div>
           <div>
             <div className="text-text-faint">Founded by</div>
-            <div className="mt-1 text-text">{brand.founder}</div>
+            <div className="mt-1 text-text">{brand.founders.join(" & ")}</div>
           </div>
         </Stagger>
       </div>

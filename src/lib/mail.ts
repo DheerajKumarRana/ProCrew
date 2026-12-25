@@ -27,6 +27,7 @@ export type OutgoingMail = {
   references?: string[];
   /** Adds a List-Unsubscribe header (recommended for outreach). */
   unsubscribe?: boolean;
+  attachments?: { filename: string; content: Buffer; contentType?: string }[];
 };
 
 /** Sends a plain-text email and returns its Message-ID. */
@@ -42,6 +43,7 @@ export async function sendMail(mail: OutgoingMail): Promise<string> {
     messageId,
     inReplyTo: mail.inReplyTo,
     references: mail.references,
+    attachments: mail.attachments,
     headers: mail.unsubscribe
       ? { "List-Unsubscribe": `<mailto:${env.smtp.user}?subject=unsubscribe>` }
       : undefined,

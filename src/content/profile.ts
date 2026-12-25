@@ -7,6 +7,8 @@ export const brand = {
   name: "Snapp",
   wordmark: ["", "Snapp", ""] as [string, string, string],
   founder: "Dheeraj Kumar Rana",
+  /** Shown in the footer as "Founded by". */
+  founders: ["Dheeraj Rana", "Jatin Bajaj"],
   tagline: "Web · Social Media · Marketing",
 };
 
