@@ -10,8 +10,6 @@ export function SiteFooter({ cta }: { cta: string }) {
       <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr] lg:gap-x-10">
         <FooterCol
           links={[
-            { label: "LinkedIn", href: profile.linkedin },
-            { label: "GitHub", href: profile.github },
             { label: "WhatsApp", href: profile.whatsapp },
             ...(profile.instagram ? [{ label: "Instagram", href: profile.instagram }] : []),
             { label: "Get in Touch", href: "/#contact" },
